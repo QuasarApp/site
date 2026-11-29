@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplayer foundations: EclipticaServer and the headless ServerWorld &mdash; QuasarApp Devlog</title>
-    <meta name="description" content="The first step toward co-op: a dedicated EclipticaServer binary that runs the world headless - no renderer, no input, just the simulation.">
+    <title>Devlog 13: Procedural quests and gyroscopic controls &mdash; QuasarApp Devlog</title>
+    <meta name="description" content="Devlog 13 ships the procedural quest system - contextual tasks and storylines for the player and other characters - plus gamepad gyroscope support via built-in motion sensors.">
     <meta name="theme-color" content="#0a0e17">
 
     <!-- Open Graph (per-post meta is extended by the SEO issue) -->
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://quasarapp.me/devlog/ecliptica-server-headless-world/">
-    <meta property="og:title" content="Multiplayer foundations: EclipticaServer and the headless ServerWorld">
-    <meta property="og:description" content="The first step toward co-op: a dedicated EclipticaServer binary that runs the world headless - no renderer, no input, just the simulation.">
+    <meta property="og:url" content="https://quasarapp.me/devlog/ecliptica-devlog-13-procedural-quests/">
+    <meta property="og:title" content="Devlog 13: Procedural quests and gyroscopic controls">
+    <meta property="og:description" content="Devlog 13 ships the procedural quest system - contextual tasks and storylines for the player and other characters - plus gamepad gyroscope support via built-in motion sensors.">
     <meta property="og:image" content="https://quasarapp.me/assets/images/banner.webp">
-    <meta property="article:published_time" content="2026-11-15">
+    <meta property="article:published_time" content="2026-05-08">
 
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
@@ -63,13 +63,13 @@
         <section class="devlog-post-hero">
             <div class="container">
                 <a class="devlog-back" href="/devlog/" data-lang="devlog.back">Back to devlog</a>
-                <span class="devlog-type-badge badge-type-engine-insight">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-tool"></use></svg>
-                    <span data-lang="devlog.type.engineInsight">engine-insight</span>
+                <span class="devlog-type-badge badge-type-devlog">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bell"></use></svg>
+                    <span data-lang="devlog.type.devlog">devlog</span>
                 </span>
-                <h1 class="devlog-post-title">Multiplayer foundations: EclipticaServer and the headless ServerWorld</h1>
+                <h1 class="devlog-post-title">Devlog 13: Procedural quests and gyroscopic controls</h1>
                 <div class="devlog-post-meta">
-                    <time datetime="2026-11-15">November 15, 2026</time>
+                    <time datetime="2026-05-08">May 8, 2026</time>
                     <span class="devlog-meta-tags" aria-label="Projects">
                         <span class="lang-badge">Ecliptica</span>
                     </span>
@@ -80,25 +80,25 @@
         <section class="devlog-post-section">
             <div class="container">
                 <article class="devlog-article">
-<p>Co-op is one of the planned milestones on the <a href="/ecliptica.html#ecliptica-roadmap">Ecliptica roadmap</a>, and it starts with a question: can the world run without a client attached? The answer being built right now is <strong>yes</strong> - a dedicated <code>EclipticaServer</code> binary owns a headless <code>ServerWorld</code> that runs the full simulation with no renderer and no input.</p>
-<h3>What the headless world owns</h3>
-<ul><li><strong>Entities and state</strong> - colonists, NPCs, resources and colony state tick on the server clock.</li><li><strong>Economy and contracts</strong> - the dynamic, NPC-driven economy keeps running exactly as it does in singleplayer.</li><li><strong>World rules</strong> - terrain, biomes and destruction rules are evaluated server-side, so every client sees the same world.</li></ul>
-<h3>Why a separate process</h3>
-<p>Running the simulation in its own process keeps the client free to do what a client does best - render and accept input - and it mirrors how dedicated servers are operated in production. The implementation plan for the track lives in the Ecliptica repository&#39;s <code>docs/implementation-plans</code>; the current target branch is <code>multiplayer</code>.</p>
-<p>A sketch of the server loop the track is building toward:</p>
-<pre><code class="language-cpp">// EclipticaServer: headless simulation tick (simplified)
-ServerWorld world(config);
-while (running) {
-    world.tick(dt);            // entities, economy, world rules
-    network.broadcast(world);  // ship the tick results to clients
-}</code></pre>
-<figure class="devlog-video devlog-video-local">
-    <video class="devlog-video-el" controls playsinline preload="none" poster="/assets/devlog/videos/server-demo-poster.webp" data-src="/assets/devlog/videos/server-demo.webm"></video>
-</figure>
-<p><em>Placeholder clip - a capture of the server console will follow once the networking layer lands.</em></p>
+<p>Work on Ecliptica continues. In this update we talk about two new mechanics: <strong>dynamic</strong> quests and dialogues - plus gyroscope support for gyro-equipped gamepads.</p>
+<h3>Living world: the procedural quest system</h3>
+<p>The main new feature is the procedurally generated quest system. Now the game analyzes your current state, the position of your empire and the needs of characters, creating relevant tasks in real time.</p>
+<p>Quests are divided into several types:</p>
+<ul><li><strong>Contextual tasks</strong> - help you navigate the current situation and suggest which problems of a character or settlement to focus on right now.</li><li><strong>Storylines</strong> - tasks related to the main story and side branches of the Ecliptica world.</li></ul>
+<p>The game world has become more symmetrical: similar tasks arise not only for the player but also for other characters. You can talk to a resident of your colony at any time and find out what difficulties they have encountered.</p>
 <figure class="devlog-fig">
-    <img class="devlog-img" src="/assets/images/ecliptica_ss2.webp" alt="The Ecliptica biosphere that the headless world simulates" loading="lazy" decoding="async">
+    <img class="devlog-img" src="/assets/images/ecliptica_ss2.webp" alt="Ecliptica - a procedural quest example: food shortage" loading="lazy" decoding="async">
 </figure>
+<p>For example, a character might report a food shortage. If you decide to help, the game provides navigation data to complete the task. In the presented example, the colonist&#39;s survival depended on the supply of <strong>carbon bars</strong>. Successful completion will not only bring you a reward but will also directly affect the survival of your base&#39;s population. The presented quest is rather demonstrative - procedural quests can be longer and solve more complex problems.</p>
+<h3>Gamepad support: motion sensors</h3>
+<p>We strive to make controlling Ecliptica as comfortable as possible for all platforms. In this update we added support for control using built-in gamepad sensors (gyroscope). Note that this only works on gamepads that have a gyroscope - gamepads without a gyroscope control the character using classic sticks.</p>
+<p>A new section appeared in the settings menu, allowing you to activate the controller&#39;s motion sensors. This gives more intuitive and precise control, especially in moments requiring quick reactions.</p>
+<figure class="devlog-video devlog-video-youtube">
+    <iframe src="https://www.youtube.com/embed/u03tlZWMlg0" title="Embedded video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+</figure>
+<h3>Under the hood</h3>
+<p>There are many small under-the-hood improvements that are hard to show, but they greatly affect gameplay and will allow for larger and new features in the future.</p>
+<p>Track the build on the <a href="https://store.steampowered.com/app/3723390/Ecliptica/" target="_blank" rel="noopener noreferrer">Ecliptica Steam store page</a>.</p>
                 </article>
             </div>
         </section>

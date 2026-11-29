@@ -183,16 +183,19 @@ test('every post page carries the title, date, type, tags, back link and article
     }
 });
 
-test('YouTube posts embed the verified video IDs as lazy iframes', () => {
-    const cases = [
-        ['ecliptica-predemo-1.5-milestone', 'ASwHlP7EkU4'],
-        ['demo-1.0-grenade-launcher', 'cBZpczFAvJI'],
-    ];
-    for (const [slug, videoId] of cases) {
+test('YouTube posts embed the official verified devlog video IDs as lazy iframes', () => {
+    // Official Steam devlog embeds (verified via oEmbed before use - see the
+    // Steam page, https://store.steampowered.com/app/3723390/Ecliptica/).
+    const officialVideos = {
+        'ecliptica-devlog-14-squad-system': 'BWzNa44b_C0',
+        'ecliptica-devlog-13-procedural-quests': 'u03tlZWMlg0',
+        'ecliptica-devlog-12-destructive-update': 'oiubNGnXtqQ',
+    };
+    for (const [slug, videoId] of Object.entries(officialVideos)) {
         const html = postPageHtml(slug);
         assert.ok(
             html.includes(`https://www.youtube.com/embed/${videoId}`),
-            `${slug}: must embed the verified YouTube video ${videoId}`
+            `${slug}: must embed the official YouTube video ${videoId}`
         );
         assert.ok(html.includes('class="devlog-video devlog-video-youtube"'), `${slug}: missing the YouTube figure`);
         assert.ok(html.includes('loading="lazy"'), `${slug}: the YouTube iframe must be lazy-loaded`);
@@ -200,28 +203,32 @@ test('YouTube posts embed the verified video IDs as lazy iframes', () => {
 });
 
 test('local video posts use the non-blocking <video poster data-src> contract', () => {
-    const cases = [
-        ['ecliptica-server-headless-world', 'server-demo.webm'],
-        ['fastnoise2-world-generation', 'worldgen-preview.mp4'],
-    ];
-    for (const [slug, clip] of cases) {
-        const html = postPageHtml(slug);
-        const media = `/assets/devlog/videos/${clip}`;
-        const poster = `/assets/devlog/videos/${clip.replace(/\.[^.]+$/, '')}-poster.webp`;
-        assert.ok(html.includes(`data-src="${media}"`), `${slug}: the local video must reference ${clip} via data-src`);
-        assert.ok(html.includes(`poster="${poster}"`), `${slug}: the local video must keep its static poster`);
-        assert.ok(html.includes('class="devlog-video devlog-video-local"'), `${slug}: missing the local video figure`);
+    // Derived from the posts, not pinned to a specific slug: every post that
+    // ships a local clip must keep the non-blocking contract. (The current
+    // posts ship official YouTube embeds instead of clips, so this is a
+    // no-op until a post embeds one.)
+    for (const post of readMarkdownPosts()) {
+        const html = postPageHtml(post.slug);
+        const tags = [...html.matchAll(/<video[^>]*>/g)].map((m) => m[0]);
+        for (const tag of tags) {
+            assert.ok(html.includes('devlog-video-local'), `${post.slug}: missing the local video figure`);
 
-        // The media files are committed (no remote fetch at runtime).
-        assert.ok(fs.existsSync(path.join(ROOT, media.slice(1))), `${slug}: ${media} is not committed`);
-        assert.ok(fs.existsSync(path.join(ROOT, poster.slice(1))), `${slug}: ${poster} is not committed`);
+            const dataSrc = tag.match(/data-src="([^"]+)"/);
+            const poster = tag.match(/poster="([^"]+)"/);
+            assert.ok(dataSrc, `${post.slug}: the local video must reference its clip via data-src`);
+            assert.ok(poster, `${post.slug}: the local video must keep its static poster`);
 
-        // Non-blocking contract: no src on <video>, preload="none", poster kept.
-        const videoTag = html.match(/<video[^>]*>/);
-        assert.ok(videoTag, `${slug}: missing the <video> element`);
-        assert.ok(!/\ssrc=/.test(videoTag[0]), `${slug}: the <video> must not have an inline src (TZ 5.2)`);
-        assert.ok(/preload="none"/.test(videoTag[0]), `${slug}: the <video> must set preload="none"`);
-        assert.ok(/poster=/.test(videoTag[0]), `${slug}: the <video> must keep its poster attribute`);
+            // The media files are committed (no remote fetch at runtime).
+            for (const ref of [dataSrc[1], poster[1]]) {
+                const mediaPath = ref.split('?')[0].replace(/^\//, '');
+                assert.ok(fs.existsSync(path.join(ROOT, mediaPath)), `${post.slug}: ${ref} is not committed`);
+            }
+
+            // Non-blocking contract: no src on <video>, preload="none", poster kept.
+            assert.ok(!/\ssrc=/.test(tag), `${post.slug}: the <video> must not have an inline src (TZ 5.2)`);
+            assert.ok(/preload="none"/.test(tag), `${post.slug}: the <video> must set preload="none"`);
+            assert.ok(/poster=/.test(tag), `${post.slug}: the <video> must keep its poster attribute`);
+        }
     }
 });
 

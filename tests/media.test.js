@@ -176,11 +176,14 @@ test('project detail pages: below-the-fold images are lazy-loaded WebP with resp
             .map((slug) => path.join(projectsDir, slug, 'index.html'))
             .filter((f) => fs.existsSync(f))
         : [];
-    assert.ok(pages.length >= 6, 'expected at least six project detail pages');
-    let checked = 0;
+    assert.ok(pages.length >= 6, 'expected at least six project pages (five detail pages + the qt-secret stub)');
+    let emptyStates = 0;
     for (const file of pages) {
         const rel = path.relative(ROOT, file);
         const page = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+        // The qt-secret redirect stub is noindex and has no media section.
+        if (!/<section[^>]+id=["']media["']/.test(page)) continue;
+        let pageImages = 0;
         for (const m of page.matchAll(/<img[^>]*>/g)) {
             const tag = m[0];
             // The nav logo and the project header logo are above the fold
@@ -189,10 +192,17 @@ test('project detail pages: below-the-fold images are lazy-loaded WebP with resp
             assert.match(tag, /loading=["']?lazy/i, `image in ${rel} must be lazy-loaded: ${tag.slice(0, 80)}`);
             assert.match(tag, /\bsrcset="/, `image in ${rel} has no srcset: ${tag.slice(0, 80)}`);
             assert.ok(/\.(webp|avif)(\?|$)/i.test(tag.match(/\bsrc="([^"]+)"/)[1]), `image in ${rel} is not WebP/AVIF`);
-            checked += 1;
+            pageImages += 1;
+        }
+        // The Ecliptica media lives on the merged /ecliptica.html hub
+        // (EndrII review of PR #87); the media-less detail pages render the
+        // documented empty state instead of images.
+        if (pageImages === 0) {
+            assert.match(page, /data-lang=["']projectsDetail\.mediaEmpty["']/, `${rel}: no below-the-fold images and no documented media empty state`);
+            emptyStates += 1;
         }
     }
-    assert.ok(checked >= 2, `expected at least two below-the-fold project images, found ${checked}`);
+    assert.ok(emptyStates >= 4, `expected the media-less detail pages to render the documented empty state, found ${emptyStates}`);
 });
 
 test('any <video> element uses non-blocking media patterns (TZ 5.2)', () => {

@@ -10,6 +10,11 @@
 // - clicking a filter button updates the URL via history.replaceState so
 //   the filtered state is shareable/bookmarkable;
 // - popstate re-applies the URL state for back/forward navigation.
+// The Ecliptica entry renders the same featured card as the home page's
+// #featured showcase (EndrII review of PR #87: "the ecliptica project
+// card must be same as on main page") and links to the merged original
+// hub /ecliptica.html instead of a /projects/{slug}/ detail page (the
+// optional `featured`/`link` fields of the content collection).
 // All card fields are inserted via textContent (the collection is trusted
 // repo content, but the renderer must not be able to inject HTML).
 // Loads after js/i18n.js so it can reuse `currentLanguage` and the
@@ -78,12 +83,23 @@
         return svg;
     }
 
-    /** Build one catalog card from a content collection entry. */
-    function buildCard(project) {
+    /** The page a card links to: an explicit `link` from the content
+     *  collection (the Ecliptica entry links to the merged original hub
+     *  /ecliptica.html, EndrII review of PR #87) or the default
+     *  /projects/{slug}/ detail page. */
+    function cardHref(project) {
+        return (typeof project.link === 'string' && project.link !== '')
+            ? project.link
+            : `/projects/${project.slug}/`;
+    }
+
+    /** Build the generic catalog card from a content collection entry. */
+    function buildGenericCard(project) {
         const lang = currentLocale();
         const card = document.createElement('article');
         card.className = 'catalog-card';
         card.dataset.category = project.category;
+        card.dataset.slug = project.slug;
 
         const content = document.createElement('div');
         content.className = 'catalog-card-content';
@@ -117,12 +133,78 @@
 
         const link = document.createElement('a');
         link.className = 'catalog-link';
-        link.setAttribute('href', `/projects/${project.slug}/`);
+        link.setAttribute('href', cardHref(project));
         link.textContent = resolveTranslation('featured.details') || 'View details';
         content.appendChild(link);
 
         card.appendChild(content);
         return card;
+    }
+
+    /** Build the featured Ecliptica card - the same card as the home page's
+     *  #featured showcase (EndrII review of PR #87: "the ecliptica project
+     *  card must be same as on main page"): the .ecliptica-card with the
+     *  key-art background, the game logo, the category badge, the localized
+     *  description and the "View details" CTA. Like on the home page the
+     *  whole card is an <a>; it keeps the .catalog-card class and the
+     *  data-category attribute so the catalog filtering keeps working.
+     *  Image paths are relative to the /projects/ catalog page. */
+    function buildFeaturedCard(project) {
+        const card = document.createElement('a');
+        card.className = 'catalog-card featured-card ecliptica-card';
+        card.dataset.category = project.category;
+        card.dataset.slug = project.slug;
+        card.setAttribute('href', cardHref(project));
+
+        const background = document.createElement('img');
+        background.className = 'ecliptica-card-bg blur-bg';
+        background.setAttribute('src', '../assets/images/ecliptica_background-768.webp');
+        background.setAttribute('srcset', '../assets/images/ecliptica_background-480.webp 480w, ../assets/images/ecliptica_background-768.webp 768w');
+        background.setAttribute('sizes', '(max-width: 640px) 100vw, 616px');
+        background.setAttribute('alt', 'Ecliptica Background');
+        background.setAttribute('loading', 'lazy');
+        card.appendChild(background);
+
+        const content = document.createElement('div');
+        content.className = 'catalog-card-content';
+
+        const logo = document.createElement('img');
+        logo.className = 'game-logo featured-logo';
+        logo.setAttribute('src', '../assets/images/ecliptica_icon_logo.png.webp');
+        logo.setAttribute('srcset', '../assets/images/ecliptica_icon_logo-240.webp 240w, ../assets/images/ecliptica_icon_logo.png.webp 256w');
+        logo.setAttribute('sizes', '96px');
+        logo.setAttribute('alt', 'Ecliptica Logo');
+        logo.setAttribute('loading', 'lazy');
+        logo.setAttribute('width', '96');
+        logo.setAttribute('height', '96');
+        content.appendChild(logo);
+
+        const title = document.createElement('h3');
+        title.textContent = project.title;
+        content.appendChild(title);
+
+        const badge = document.createElement('p');
+        badge.className = 'lang-badge';
+        badge.textContent = resolveTranslation(`projectsDetail.categories.${project.category}`) || project.category;
+        content.appendChild(badge);
+
+        const description = document.createElement('p');
+        description.textContent = resolveTranslation(project.descriptionKey) || '';
+        content.appendChild(description);
+
+        const cta = document.createElement('span');
+        cta.className = 'featured-cta';
+        cta.textContent = resolveTranslation('featured.details') || 'View details';
+        content.appendChild(cta);
+
+        card.appendChild(content);
+        return card;
+    }
+
+    /** Build one catalog card from a content collection entry: the featured
+     *  Ecliptica card (same as the main page) or the generic card. */
+    function buildCard(project) {
+        return project.featured ? buildFeaturedCard(project) : buildGenericCard(project);
     }
 
     let lastProjects = null;

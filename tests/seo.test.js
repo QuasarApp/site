@@ -31,8 +31,9 @@ test('sitemap.xml lists every shipped page', () => {
     // (issue #77) and /about/ (issue #73) are required in the sitemap by
     // tests/projects.test.js and tests/about.test.js respectively; the
     // /ecliptica.html hub (issue #79) and /contacts/ (issue #74) shipped
-    // with main.
-    for (const slug of ['ecliptica', 'cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart']) {
+    // with main. The duplicate /projects/ecliptica/ detail page was merged
+    // into the hub (EndrII review of PR #87) and must not be listed.
+    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart']) {
         assert.match(sitemap, new RegExp(`https://quasarapp\\.me/projects/${slug}/`), `sitemap missing /projects/${slug}/`);
     }
     assert.match(sitemap, /https:\/\/quasarapp\.me\/about\//, 'sitemap missing /about/');
@@ -42,6 +43,11 @@ test('sitemap.xml lists every shipped page', () => {
     assert.ok(
         !sitemap.includes('https://quasarapp.me/projects/qt-secret/'),
         'noindex qt-secret redirect stub must not be in sitemap'
+    );
+    // The merged Ecliptica duplicate must not be listed either
+    assert.ok(
+        !sitemap.includes('https://quasarapp.me/projects/ecliptica/'),
+        'the removed /projects/ecliptica/ duplicate must not be in the sitemap'
     );
     // The devlog pages do not exist yet (issue #75, data/devlog.json is empty)
     assert.ok(

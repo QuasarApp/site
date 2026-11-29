@@ -7,9 +7,12 @@
 //   translated labels, the documented empty state, the catalog notice
 // - data/projects-catalog.json: the content collection (AC4) - valid
 //   entries, every description i18n key present in all five languages,
-//   every slug has a detail page and a sitemap entry
+//   every slug resolves to a shipped page with a sitemap entry
+// - the Ecliptica card: the featured card of the main page (EndrII review
+//   of PR #87) linking to the merged original hub /ecliptica.html
 // - navigation in both directions: the home page links to the catalog and
-//   the detail pages link back to it (EndrII/CI review of PR #87)
+//   the project pages (the Ecliptica hub included) link back to it
+//   (EndrII/CI review of PR #87)
 // - js/projects.js: AC2 URL-updatable filtering behavior, verified in a VM
 //   sandbox with a minimal fake DOM (load ?category=..., unknown fallback,
 //   click -> history.replaceState, popstate, language-change re-render)
@@ -63,6 +66,7 @@ function resolvePath(tree, dotPath) {
 }
 
 const translations = loadTranslations();
+const collection = JSON.parse(fs.readFileSync(CATALOG_JSON, 'utf8'));
 
 test('the catalog page exists at projects/index.html and the stale root projects.html is gone', () => {
     assert.ok(fs.existsSync(CATALOG_PAGE), 'projects/index.html is missing (the /projects/ route)');
@@ -152,18 +156,28 @@ test('data/projects-catalog.json is a valid content collection for the six key p
     }
 });
 
-test('every catalog project has a detail page and a sitemap entry', () => {
-    const data = JSON.parse(fs.readFileSync(CATALOG_JSON, 'utf8'));
+test('every catalog project resolves to a shipped page with a sitemap entry', () => {
     const sitemap = read('sitemap.xml');
-    for (const project of data.projects) {
+    for (const project of collection.projects) {
+        // An explicit `link` (the Ecliptica entry, EndrII review of PR #87)
+        // targets a page outside /projects/{slug}/ - the merged original hub
+        // /ecliptica.html. Every other entry targets its detail page.
+        const target = (typeof project.link === 'string' && project.link)
+            ? project.link
+            : `/projects/${project.slug}/`;
+        const clean = target.replace(/^\//, '').replace(/\/+$/, '');
+        const file = clean.endsWith('.html') ? clean : `${clean}/index.html`;
         assert.ok(
-            fs.existsSync(path.join(ROOT, 'projects', project.slug, 'index.html')),
-            `catalog links to /projects/${project.slug}/ but the detail page is missing`
+            fs.existsSync(path.join(ROOT, file)),
+            `catalog links to ${target} but the page '${file}' is missing`
         );
+        const sitemapUrl = clean.endsWith('.html')
+            ? `https://quasarapp.me/${clean}`
+            : `https://quasarapp.me/${clean}/`;
         assert.match(
             sitemap,
-            new RegExp(`https://quasarapp\\.me/projects/${project.slug}/`),
-            `sitemap missing /projects/${project.slug}/`
+            new RegExp(sitemapUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+            `sitemap missing ${sitemapUrl}`
         );
     }
 });
@@ -179,9 +193,16 @@ test('the home page links to the /projects/ catalog (reachable navigation)', () 
     }
 });
 
-test('the detail pages link back to the /projects/ catalog (both directions)', () => {
+test('the project pages link back to the /projects/ catalog (both directions)', () => {
     for (const slug of KEY_SLUGS) {
-        const html = read(`projects/${slug}/index.html`);
+        const project = collection.projects.find((p) => p.slug === slug);
+        // The Ecliptica page is the merged original hub (EndrII review of
+        // PR #87): its back link lives on /ecliptica.html, the rest on the
+        // /projects/{slug}/ detail pages.
+        const file = (typeof project.link === 'string' && project.link)
+            ? project.link.replace(/^\//, '')
+            : `projects/${slug}/index.html`;
+        const html = read(file);
         const back = html.match(/<a\s+class="project-back"\s+href="([^"]+)"/);
         assert.ok(back, `${slug}: missing the "Back to all projects" link`);
         assert.equal(back[1], '/projects/', `${slug}: the back link must point at the /projects/ catalog, found '${back[1]}'`);
@@ -341,11 +362,20 @@ function cardContent(card) {
 function cardBySlug(grid, slug) {
     for (const card of grid.children) {
         if (!card.className.includes('catalog-card')) continue;
-        const content = card.children[0];
-        const link = content.children[content.children.length - 1];
-        if (link.attributes.href === `/projects/${slug}/`) return card;
+        if (card.dataset && card.dataset.slug === slug) return card;
     }
     assert.fail(`no rendered card for '${slug}'`);
+}
+
+/** The href the card navigates to. The featured card is an <a> itself
+ *  (the href is on the card); the generic card carries it on its trailing
+ *  .catalog-link inside the content wrapper. */
+function cardHref(card) {
+    if (card.attributes.href) return card.attributes.href;
+    const content = card.children.find((c) => c.className.includes('catalog-card-content'));
+    if (!content) return null;
+    const link = content.children[content.children.length - 1];
+    return link && Object.prototype.hasOwnProperty.call(link.attributes, 'href') ? link.attributes.href : null;
 }
 
 test('AC2: a known ?category= is applied on load without a full reload', async () => {
@@ -362,6 +392,42 @@ test('AC2: a known ?category= is applied on load without a full reload', async (
     const allBtn = ctx.buttons.find((b) => b.dataset.filter === 'all');
     assert.ok(!allBtn.classList.contains('active'), 'the all filter button must not be active');
     assert.equal(ctx.emptyState.hidden, true, 'the empty state must be hidden once cards render');
+});
+
+test('the Ecliptica catalog card is the featured card of the main page and opens the original /ecliptica.html (EndrII review of PR #87)', async () => {
+    const ctx = loadCatalog('');
+    await ctx.flush();
+    const card = cardBySlug(ctx.grid, 'ecliptica');
+    // Same card as the #featured showcase on index.html: the featured-card
+    // / ecliptica-card styling with the key-art background and the game logo.
+    assert.match(card.className, /featured-card/, 'the Ecliptica card must use the featured-card style');
+    assert.match(card.className, /ecliptica-card/, 'the Ecliptica card must use the ecliptica-card style');
+    assert.equal(card.attributes.href, '/ecliptica.html', 'the Ecliptica card must open the original /ecliptica.html hub page');
+    assert.equal(card.dataset.category, 'games', 'the Ecliptica card must stay filterable as a game');
+    const background = card.children[0];
+    assert.ok(background.attributes.src && background.attributes.src.includes('ecliptica_background'), 'the featured card is missing the key-art background');
+    const content = cardContent(card);
+    const logo = content.children[0];
+    assert.ok(logo.attributes.src && logo.attributes.src.includes('ecliptica_icon_logo'), 'the featured card is missing the game logo');
+    const title = content.children.find((c) => c.tagName === 'H3');
+    assert.ok(title, 'the featured card is missing its <h3> title');
+    assert.equal(title.textContent, 'Ecliptica');
+    const badge = content.children.find((c) => c.className.includes('lang-badge'));
+    assert.equal(badge.textContent, ctx.translations.en.projectsDetail.categories.games, 'the featured card must show the localized category badge');
+    const description = content.children.find((c) => c.tagName === 'P' && c.textContent === ctx.translations.en.projects.ecliptica);
+    assert.ok(description, 'the featured card must carry the localized description of the main page');
+    const cta = content.children.find((c) => c.className.includes('featured-cta'));
+    assert.equal(cta.textContent, ctx.translations.en.featured.details, 'the featured card must keep the "View details" CTA');
+});
+
+test('the remaining catalog cards keep the generic card and link to their detail pages', async () => {
+    const ctx = loadCatalog('');
+    await ctx.flush();
+    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart']) {
+        const card = cardBySlug(ctx.grid, slug);
+        assert.equal(cardHref(card), `/projects/${slug}/`, `${slug}: the card must link to its /projects/${slug}/ detail page`);
+        assert.doesNotMatch(card.className, /ecliptica-card/, `${slug}: must not use the featured Ecliptica style`);
+    }
 });
 
 test('AC2: an unknown ?category= falls back to "all"', async () => {

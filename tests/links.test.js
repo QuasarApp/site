@@ -79,7 +79,7 @@ function assertRefExists(ref, fromFile) {
 
 test('all local href/src references in every HTML page resolve to existing files', () => {
     const pages = listHtmlPages();
-    assert.ok(pages.length >= 12, 'expected the two root pages, the /projects/ catalog, seven project pages, the about page and the contacts page');
+    assert.ok(pages.length >= 11, 'expected the two root pages, the /projects/ catalog, six project pages (five detail pages + the qt-secret stub), the about page and the contacts page');
     for (const htmlFile of pages) {
         const rel = path.relative(ROOT, htmlFile);
         const refs = [...fs.readFileSync(htmlFile, 'utf8').matchAll(/(?:href|src)\s*=\s*["']([^"']+)["']/gi)]

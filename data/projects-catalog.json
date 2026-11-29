@@ -1,6 +1,6 @@
 {
   "source": "data/projects-catalog.json",
-  "description": "Project catalog content collection (issue #76): the /projects/ catalog (projects/index.html) renders one card per entry. To add a project, add an entry here plus the description i18n key in all five languages of js/i18n.js - no code changes. category/status values are the keys of projectsDetail.categories / projectsDetail.statuses in js/i18n.js; icon is a sprite symbol id suffix (icon-<icon>).",
+  "description": "Project catalog content collection (issue #76): the /projects/ catalog (projects/index.html) renders one card per entry. To add a project, add an entry here plus the description i18n key in all five languages of js/i18n.js - no code changes. category/status values are the keys of projectsDetail.categories / projectsDetail.statuses in js/i18n.js; icon is a sprite symbol id suffix (icon-<icon>). Optional per-entry fields: `link` overrides the default /projects/{slug}/ card target (the Ecliptica entry links to the merged original hub page /ecliptica.html, EndrII review of PR #87) and `featured` renders the home-page-style featured card (the same card as the #featured showcase on index.html).",
   "projects": [
     {
       "slug": "ecliptica",
@@ -8,7 +8,9 @@
       "category": "games",
       "status": "activeDevelopment",
       "icon": "gamepad",
-      "descriptionKey": "projects.ecliptica"
+      "descriptionKey": "projects.ecliptica",
+      "featured": true,
+      "link": "/ecliptica.html"
     },
     {
       "slug": "cqtdeployer",

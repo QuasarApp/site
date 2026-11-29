@@ -28,29 +28,37 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   the #featured showcase, the "About" entry links to /about (issue #73,
   which also removed the redundant "About Us" section) and the "Contact"
   entry links to /contacts (issue #74).
-- `ecliptica.html` — Ecliptica flagship hub page (issue #79): hero with
-  the Steam key art ("gameplay video coming soon" caption), mechanics
-  tabs, development roadmap (Steam-verified milestones), system
-  requirements table (the exact Steam specs), community links (Discord,
-  Reddit, Steam store page) and a media gallery of Steam screenshots
-  with lightbox. The footer is copied verbatim from `index.html`. Loads
-  `js/i18n.js`, `js/parallax.js` and `js/main.js`; its `data-lang` keys
-  live in the nested `ecliptica` section of every language in
-  `js/i18n.js` (the same key set is enforced by `tests/i18n.test.js` for
-  all five languages).
+- `ecliptica.html` — Ecliptica flagship hub page (issue #79) and, since
+  the EndrII review of PR #87, the single Ecliptica project page (the
+  duplicate `/projects/ecliptica/` detail page was merged into it): hero
+  with the Steam key art ("gameplay video coming soon" caption),
+  mechanics tabs, development roadmap (Steam-verified milestones), system
+  requirements table (the exact Steam specs), a GitHub block (stars,
+  latest release, "updated" date) rendered by `js/projects-data.js` from
+  `data/projects-github.json`, community links (Discord, Reddit, Steam
+  store page) and a media gallery of Steam screenshots with lightbox.
+  The "Back to all projects" link points at the `/projects/` catalog.
+  The footer is copied verbatim from `index.html`. Loads `js/i18n.js`,
+  `js/parallax.js`, `js/main.js` and `js/projects-data.js`; its
+  `data-lang` keys live in the nested `ecliptica` section of every
+  language in `js/i18n.js` (the same key set is enforced by
+  `tests/i18n.test.js` for all five languages).
 - `css/style.css` — the only stylesheet; reuse the CSS design tokens on
   `:root`.
 - `projects/{slug}/index.html` — project detail pages (issue #77) for the
-  6 key projects: `ecliptica`, `cqtdeployer`, `cheatcard`,
-  `yourtimedelivery`, `qtssecret` (canonical slug for Qt-Secret, with a
-  noindex `qt-secret` redirect stub) and `heart`. Shared template: header
-  + logo, category/status badges, OS badges, problem, value, features,
-  tech stack tags, media/downloads, action buttons, and a GitHub block
-  (stars, latest release, archived note, "updated" date) for the five
-  open-source projects — YourTimeDelivery has no public repository and
-  renders "No Public Repository" contact messaging instead. All copy is
-  localized via `data-lang` keys under `projectsDetail.{slug}`. The
-  "Back to all projects" link points at the `/projects/` catalog.
+  5 key projects: `cqtdeployer`, `cheatcard`, `yourtimedelivery`,
+  `qtssecret` (canonical slug for Qt-Secret, with a noindex `qt-secret`
+  redirect stub) and `heart`. Ecliptica has no detail page — its single
+  page is the `/ecliptica.html` hub (merged per the EndrII review of PR
+  #87). Shared template: header + logo, category/status badges, OS
+  badges, problem, value, features, tech stack tags, media/downloads
+  (the media-less pages render the documented `projectsDetail.mediaEmpty`
+  state), action buttons, and a GitHub block (stars, latest release,
+  archived note, "updated" date) for the four open-source projects —
+  YourTimeDelivery has no public repository and renders "No Public
+  Repository" contact messaging instead. All copy is localized via
+  `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
+  projects" link points at the `/projects/` catalog.
 - `projects/index.html` — the `/projects/` project catalog (issue #76):
   a directory of the 6 key projects, filterable client-side by the 4
   categories (Games, Developer Tools, Desktop & Mobile Apps, Libraries).
@@ -62,10 +70,15 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   (unknown values fall back to "all"), a filter click updates the URL
   via `history.replaceState`, and popstate re-applies it — no full
   reload. When the collection is empty or unreachable the documented
-  empty state stays. Navigation in both directions: the home page
-  reaches it from the "View all projects" link in the #featured
-  showcase and the detail pages link back to it; the navbar "Projects"
-  entry on the catalog page itself carries the active state.
+  empty state stays. Catalog entries may set an optional `featured`
+  flag (rendered with the home page's `.featured-card` styling) and an
+  optional `link` override: the Ecliptica entry is featured and links
+  to the `/ecliptica.html` hub; the other cards link to
+  `/projects/{slug}/` (EndrII review of PR #87). Navigation in both
+  directions: the home page reaches it from the "View all projects"
+  link in the #featured showcase and the detail pages link back to it;
+  the navbar "Projects" entry on the catalog page itself carries the
+  active state.
 - `about/index.html` — the About Us & Services page (issue #73, TZ 2.5):
   studio background (QuasarApp Group d.o.o., Bar, Montenegro), team
   competencies (C++23, Qt/QML, CI/CD, cross-platform deployment) and B2B
@@ -111,11 +124,15 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   configured at the top of the file (`CONTACT_ENDPOINT`,
   `TURNSTILE_SITE_KEY`); while the endpoint (Docker/CI-CD issue) is not
   deployed the form degrades gracefully.
-- `js/projects-data.js` — project detail pages only (loaded after
-  `js/i18n.js` and `js/main.js`): renders the GitHub block from
-  `data/projects-github.json` (issue #77) and re-localizes the labels on
-  `quasarapp:languagechange`. The static markup bakes in the same cached
-  values as the graceful offline fallback.
+- `js/projects-data.js` — project detail pages and the `/ecliptica.html`
+  hub (loaded after `js/i18n.js` and `js/main.js`): renders the GitHub
+  block from `data/projects-github.json` (issue #77; the merged hub
+  since the EndrII review of PR #87) and re-localizes the labels on
+  `quasarapp:languagechange`. It resolves the data URL relative to the
+  page depth, so the root-level hub fetches `data/projects-github.json`
+  while the `/projects/{slug}/` pages fetch
+  `../../data/projects-github.json`. The static markup bakes in the same
+  cached values as the graceful offline fallback.
 - `data/github-org-metrics.json` — build-time cache of the QuasarApp
   GitHub org metrics (repo count, total stars, fetchedAt). The values
   are baked into the /about page markup (the home page no longer renders
@@ -138,7 +155,12 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   in `js/i18n.js` (the labels render from there), `icon` is the inline
   sprite symbol suffix (`icon-<icon>`) and `descriptionKey` is an i18n
   key that must exist in all five languages (the site i18n content
-  model). Adding a new project = a new entry here plus its description
+  model). Entries may also set an optional `featured` boolean (rendered
+  with the home page's `.featured-card`/`.ecliptica-card` styling) and an
+  optional `link` override: the Ecliptica entry is `"featured": true`
+  with `"link": "/ecliptica.html"` so its card opens the merged hub;
+  entries without `link` point to `/projects/{slug}/` (EndrII review of
+  PR #87). Adding a new project = a new entry here plus its description
   key — no code changes (AC4 of issue #76).
 - `data/devlog.json` — devlog content collection for the home feed:
   `{"posts": [{ "slug", "title", "date", "tags": [], "excerpt" }]}`.

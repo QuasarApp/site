@@ -49,11 +49,8 @@ test('sitemap.xml lists every shipped page', () => {
         !sitemap.includes('https://quasarapp.me/projects/ecliptica/'),
         'the removed /projects/ecliptica/ duplicate must not be in the sitemap'
     );
-    // The devlog pages do not exist yet (issue #75, data/devlog.json is empty)
-    assert.ok(
-        !sitemap.includes('https://quasarapp.me/devlog/'),
-        'devlog not in sitemap (page does not exist yet)'
-    );
+    // The devlog pages (issue #75) ship with the site - they must be listed
+    assert.match(sitemap, /https:\/\/quasarapp\.me\/devlog\//, 'sitemap missing /devlog/');
 });
 
 test('sitemap.xml has proper changefreq and priority', () => {

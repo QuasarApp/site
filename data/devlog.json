@@ -1,3 +1,44 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "slug": "ecliptica-devlog-14-squad-system",
+      "title": "Devlog 14: Squads and dynamic clouds",
+      "date": "2026-08-29",
+      "tags": [
+        "ecliptica"
+      ],
+      "type": "devlog",
+      "excerpt": "Devlog 14 brings the squad system - command groups of colonists with 7 commands, hire NPCs to your squad and join theirs - plus brand-new lighting and dynamic clouds."
+    },
+    {
+      "slug": "ecliptica-predemo-1.4.144-changelog",
+      "title": "PreDemo v1.4.144: UI polish, AI balancing and engine fixes",
+      "date": "2026-05-22",
+      "tags": [
+        "ecliptica"
+      ],
+      "type": "patch-notes",
+      "excerpt": "PreDemo v1.4.144 - quantity limit controls and tooltips in product management, a delete-location button, AI manager and trading-behavior optimization, Qt 6.10.3 and NVIDIA flora fix."
+    },
+    {
+      "slug": "ecliptica-devlog-13-procedural-quests",
+      "title": "Devlog 13: Procedural quests and gyroscopic controls",
+      "date": "2026-05-08",
+      "tags": [
+        "ecliptica"
+      ],
+      "type": "devlog",
+      "excerpt": "Devlog 13 ships the procedural quest system - contextual tasks and storylines for the player and other characters - plus gamepad gyroscope support via built-in motion sensors."
+    },
+    {
+      "slug": "ecliptica-devlog-12-destructive-update",
+      "title": "Devlog 12: Destructive update - tools, weapons and bombs",
+      "date": "2026-03-01",
+      "tags": [
+        "ecliptica"
+      ],
+      "type": "devlog",
+      "excerpt": "Devlog 12 - operational modes for every tool, beams, assault rifles, siege and less-lethal weapons, plus bombs with remote/timed launch, four power classes and PIN-code protection."
+    }
+  ]
 }

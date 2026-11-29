@@ -1,11 +1,13 @@
 'use strict';
 
 // Auto tests for the /projects/{slug} detail pages (issue #77):
-// - all six project pages exist with the required sections
+// - the five remaining project pages exist with the required sections
+// - the Ecliptica detail page was merged into the original /ecliptica.html
+//   hub (EndrII review of PR #87): the duplicate page is gone, the hub
+//   keeps its original content plus the unique GitHub block of the detail
+//   page (EclipticaPage repository note, cached API values)
 // - GitHub API integration block with build-time cache values
 //   (data/projects-github.json + scripts/fetch-projects-github.js)
-// - Ecliptica: Steam store/wishlist buttons, /ecliptica.html hub link,
-//   EclipticaPage repository note
 // - YourTimeDelivery: no invented repository, explicit "no public
 //   repository" messaging
 // - every data-lang key used on the pages exists in all five languages
@@ -22,14 +24,24 @@ const ROOT = path.join(__dirname, '..');
 const PROJECTS_DIR = path.join(ROOT, 'projects');
 const LANGS = ['en', 'ru', 'me', 'de', 'es'];
 
-const SLUGS = ['ecliptica', 'cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
+// The Ecliptica page was merged into the original /ecliptica.html hub
+// (EndrII review of PR #87), so the remaining /projects/{slug} detail pages:
+const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
 // Open-source projects with a public QuasarApp repository. YourTimeDelivery
 // is a commercial product without a public repository (do not invent one).
-const OPEN_SOURCE_SLUGS = ['ecliptica', 'cqtdeployer', 'cheatcard', 'qtssecret', 'heart'];
+const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart'];
 
 function pageHtml(slug) {
     const file = path.join(PROJECTS_DIR, slug, 'index.html');
     assert.ok(fs.existsSync(file), `projects/${slug}/index.html is missing`);
+    return fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+}
+
+/** The merged Ecliptica hub page (the original page that kept the
+ *  duplicate detail page's GitHub block, EndrII review of PR #87). */
+function hubHtml() {
+    const file = path.join(ROOT, 'ecliptica.html');
+    assert.ok(fs.existsSync(file), 'ecliptica.html is missing');
     return fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 }
 
@@ -62,8 +74,12 @@ function resolvePath(tree, dotPath) {
     return value;
 }
 
-test('all six project detail pages exist', () => {
+test('the five remaining project detail pages exist and the Ecliptica duplicate is merged away', () => {
     for (const slug of SLUGS) pageHtml(slug);
+    assert.ok(
+        !fs.existsSync(path.join(PROJECTS_DIR, 'ecliptica', 'index.html')),
+        'projects/ecliptica/index.html must be gone (merged into the original /ecliptica.html hub, EndrII review of PR #87)'
+    );
 });
 
 test('qt-secret redirects to the canonical qtssecret page', () => {
@@ -108,13 +124,27 @@ test('YourTimeDelivery has no GitHub repository link or block', () => {
     assert.doesNotMatch(html, /github\.com\/QuasarApp\/YourTimeDelivery/i, 'must not reference an invented repository');
 });
 
-test('Ecliptica links to Steam (store + wishlist), the /ecliptica.html hub and documents the EclipticaPage repository', () => {
-    const html = pageHtml('ecliptica');
-    assert.match(html, /store\.steampowered\.com\/app\/3723390\//, 'missing the Steam store button');
-    assert.match(html, /wishlist\/add\/item\?appid=3723390/, 'missing the Steam wishlist button');
-    assert.match(html, /href="\/ecliptica\.html"/, 'missing the /ecliptica.html hub link (issue #79)');
+test('the merged /ecliptica.html hub keeps its original content plus the unique GitHub block of the detail page', () => {
+    const html = hubHtml();
+    // The original hub sections (issue #79) stay untouched:
+    for (const id of ['ecliptica-header', 'ecliptica-hero', 'ecliptica-mechanics', 'ecliptica-roadmap', 'ecliptica-requirements', 'ecliptica-community', 'ecliptica-gallery']) {
+        assert.match(html, new RegExp(`<section[^>]+id="${id}"`), `hub is missing the original #${id} section`);
+    }
+    // The Steam store + wishlist actions already live on the original hub:
+    assert.match(html, /store\.steampowered\.com\/app\/3723390\//, 'missing the Steam store link');
+    assert.match(html, /wishlist\/add\/item\?appid=3723390/, 'missing the Steam wishlist link');
+    // The unique GitHub block of the merged detail page (issue #77):
+    for (const marker of ['stars', 'release', 'updated-date', 'archived-note']) {
+        assert.match(html, new RegExp(`data-project-github="${marker}"`), `missing data-project-github="${marker}" marker`);
+    }
     assert.match(html, /github\.com\/QuasarApp\/EclipticaPage/, 'missing the EclipticaPage repository link');
     assert.match(html, /projectsDetail\.ecliptica\.githubNote/, 'missing the note that EclipticaPage is the web page, not the game code');
+    assert.match(html, /src="js\/projects-data\.js"/, 'the hub must load js/projects-data.js for the GitHub block');
+    // The duplicate detail-page copy must not be duplicated into the hub
+    // (the content is used from the original page, EndrII review of PR #87):
+    assert.doesNotMatch(html, /project-hero/, 'the hub must not copy the detail page project-hero markup');
+    assert.doesNotMatch(html, /data-lang="projectsDetail\.ecliptica\.problem"/, 'the hub must not duplicate the detail page problem copy');
+    assert.doesNotMatch(html, /data-lang="projectsDetail\.ecliptica\.value"/, 'the hub must not duplicate the detail page value copy');
 });
 
 test('project pages load i18n -> main -> projects-data in order', () => {
@@ -145,12 +175,18 @@ test('every data-lang key used on the project pages exists in all languages', ()
     assert.ok(keys >= 25, `expected at least 25 distinct data-lang keys across the pages, found ${keys}`);
 });
 
-test('data/projects-github.json is a valid build-time cache for the five repositories', () => {
+test('data/projects-github.json is a valid build-time cache for the repositories', () => {
     const file = path.join(ROOT, 'data', 'projects-github.json');
     assert.ok(fs.existsSync(file), 'data/projects-github.json is missing (run scripts/fetch-projects-github.js)');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     assert.equal(data.org, 'QuasarApp', 'cache must target the QuasarApp org');
     assert.ok(!Number.isNaN(Date.parse(data.fetchedAt)), 'fetchedAt is not a valid date');
+    // The merged /ecliptica.html hub renders the EclipticaPage block from
+    // the same cache (EndrII review of PR #87):
+    const ecliptica = data.projects ? data.projects.ecliptica : null;
+    assert.ok(ecliptica, 'cache has no entry for the ecliptica hub');
+    assert.match(ecliptica.repoUrl, /^https:\/\/github\.com\/QuasarApp\//, 'ecliptica repoUrl is not a QuasarApp repository');
+    assert.match(ecliptica.repoUrl, /EclipticaPage/, 'the ecliptica entry must reference the EclipticaPage repository');
     for (const slug of OPEN_SOURCE_SLUGS) {
         const entry = data.projects ? data.projects[slug] : null;
         assert.ok(entry, `cache has no entry for '${slug}'`);
@@ -177,9 +213,15 @@ test('the build-time projects fetcher exists and writes the cache', () => {
     assert.match(source, /data[\\/]projects-github\.json/, 'fetcher must write the cache JSON');
 });
 
-test('sitemap.xml lists all six project pages', () => {
+test('sitemap.xml lists the detail pages and the merged /ecliptica.html hub', () => {
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     for (const slug of SLUGS) {
         assert.match(sitemap, new RegExp(`https://quasarapp\\.me/projects/${slug}/`), `sitemap missing /projects/${slug}/`);
     }
+    assert.match(sitemap, /https:\/\/quasarapp\.me\/ecliptica\.html/, 'sitemap missing the merged /ecliptica.html hub');
+    assert.doesNotMatch(
+        sitemap,
+        /https:\/\/quasarapp\.me\/projects\/ecliptica\//,
+        'sitemap must not list the removed /projects/ecliptica/ duplicate (merged into the hub, EndrII review of PR #87)'
+    );
 });

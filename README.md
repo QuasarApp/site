@@ -22,9 +22,15 @@ The repository includes a dependency-free automated test suite in `tests/`
 that runs on every pull request via the `Auto Tests (PR)` GitHub Actions
 workflow (`.github/workflows/auto-tests.yml`). The tests cover i18n key
 parity across all five languages, local link and asset references (home
-page and every `/projects/{slug}` page), HTML structure, the project
-detail pages (sections, GitHub cache block, per-page i18n coverage,
-sitemap entries), JS/CSS syntax and repository hygiene.
+page, the `/ecliptica.html` hub, the `/projects/` catalog, every
+`/projects/{slug}` page, `/about`, `/contacts` and the `/devlog` list and
+post pages), HTML structure, the project catalog (content collection,
+filter buttons, URL-updatable filtering behavior, both navigation
+directions, sitemap entries), the project detail pages (sections, GitHub
+cache block, per-page i18n coverage, sitemap entries), the devlog CMS
+(manifest vs. Markdown parity, list/post page content, non-blocking
+media, i18n coverage, sitemap entries and `--check` drift), SEO/sitemap
+and repository hygiene.
 
 Run the tests locally with Node.js (nothing to install):
 
@@ -144,34 +150,79 @@ removed.
 To enable direct submission once the endpoint exists, set
 `CONTACT_ENDPOINT` (and optionally `TURNSTILE_SITE_KEY`) at the top of
 `js/contacts.js` — no other changes are needed.
+## Projects catalog (issue #76)
+
+`/projects` (`projects/index.html`) is the filterable directory of the
+key projects: one card per project (title, icon, one-line description,
+category, status) linking to the `/projects/{slug}` detail pages. The
+Ecliptica card is the exception: it is rendered with the home page's
+featured styling and links to the `/ecliptica.html` hub, which since the
+EndrII review of PR #87 is Ecliptica's single project page (the former
+`/projects/ecliptica/` detail page was merged into it).
+
+- **Client-side, URL-updatable filtering** — the 4 categories (Games,
+  Developer Tools, Desktop & Mobile Apps, Libraries) filter the cards
+  without a full reload. The active category is read from the URL on
+  load (`/projects/?category=games`; unknown values fall back to
+  "all"), a filter click updates the URL via `history.replaceState` so
+  the filtered state is shareable/bookmarkable, and back/forward
+  navigation re-applies the URL state.
+- **Content collection** — the cards are rendered by `js/projects.js`
+  from `data/projects-catalog.json` (the same pattern as the devlog
+  feed on the home page). Adding a new project is a content-only
+  change: a new collection entry plus the description i18n key in all
+  five languages — no code changes. Category/status labels and the
+  descriptions follow the site i18n content model (`js/i18n.js`).
+  Entries may set an optional `featured` flag (home page featured-card
+  styling) and an optional `link` override; the Ecliptica entry uses
+  both to open the `/ecliptica.html` hub. When the collection is empty
+  or unreachable, the documented empty state is shown.
+- **Navigation in both directions** — the home page links to the
+  catalog from the "View all projects" link in the featured showcase,
+  and every detail page's "Back to all projects" link points back at
+  `/projects/`.
+
+`tests/projects-catalog.test.js` guards all of the above (content
+collection validity, filter buttons, per-page i18n coverage, sitemap
+entries and the filtering behavior of `js/projects.js`).
+
 ## Project detail pages (issue #77)
 
-Each key project has a detail page at `projects/{slug}/index.html`:
-`/projects/ecliptica`, `/projects/cqtdeployer`, `/projects/cheatcard`,
+Each key project has a page. Four open-source projects plus
+YourTimeDelivery have detail pages at `projects/{slug}/index.html`:
+`/projects/cqtdeployer`, `/projects/cheatcard`,
 `/projects/yourtimedelivery`, `/projects/qtssecret` (plus a noindex
 `/projects/qt-secret` redirect stub to the canonical slug) and
-`/projects/heart`. All pages share one template: header with logo,
-category and status badges, OS badges, problem statement, value
-proposition, feature list, technology stack tags, a media & downloads
-section, action buttons (Steam store + wishlist for Ecliptica,
-release downloads, documentation, contact) and — for the five
-open-source projects — a GitHub block showing stars, the latest
-release, an archived-repository note and the build-time "updated" date.
+`/projects/heart`. Ecliptica has no `/projects/ecliptica/` detail page:
+its single page is the `/ecliptica.html` flagship hub (issue #79), which
+since the EndrII review of PR #87 also carries the project-detail
+content (the former duplicate detail page was merged into it). All pages
+share one template: header with logo, category and status badges, OS
+badges, problem statement, value proposition, feature list, technology
+stack tags, a media & downloads section (the media-less pages render the
+documented empty state), action buttons (Steam store + wishlist for
+Ecliptica, release downloads, documentation, contact) and — for the four
+open-source projects — a GitHub block showing stars, the latest release,
+an archived-repository note and the build-time "updated" date.
 
 The GitHub block is a progressive enhancement over static markup: the
 values baked into the HTML are the build-time cache
 `data/projects-github.json`, and `js/projects-data.js` (loaded after
-`js/i18n.js` and `js/main.js`, on project pages only) re-renders them
-from the JSON at runtime and re-localizes the labels on language
-change. When the JSON is missing or unreachable, the baked-in values
-keep the page correct and readable (graceful offline fallback).
+`js/i18n.js` and `js/main.js`, on the project pages and the
+`/ecliptica.html` hub) re-renders them from the JSON at runtime and
+re-localizes the labels on language change. It resolves the data URL
+relative to the page depth, so the root-level hub fetches
+`data/projects-github.json` while the `/projects/{slug}/` pages fetch
+`../../data/projects-github.json`. When the JSON is missing or
+unreachable, the baked-in values keep the page correct and readable
+(graceful offline fallback).
 
 Notes on scope:
 
 - Ecliptica is a commercial Steam game (app 3723390). Its GitHub block
   links to `QuasarApp/EclipticaPage` — the game's official web page, not
-  the game code — and the page links to the Steam store, the Steam
-  wishlist and the `/ecliptica` hub (issue #72).
+  the game code — and the hub links to the Steam store, the Steam
+  wishlist and the `/projects/` catalog ("Back to all projects").
 - YourTimeDelivery is a commercial product with no public repository.
   Its page renders an explicit "No Public Repository" section with
   contact messaging instead of a GitHub block; no repository URL is

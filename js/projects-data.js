@@ -1,7 +1,9 @@
-// QuasarApp Group - Project detail page data renderer (issue #77)
+// QuasarApp Group - Project page data renderer (issue #77)
 //
 // Progressive enhancement on top of the static markup in
-// projects/{slug}/index.html:
+// projects/{slug}/index.html (and, since the EndrII review of PR #87 merged
+// the duplicate /projects/ecliptica/ page into the original /ecliptica.html
+// hub, on that hub page as well):
 // - GitHub API integration block: renders the build-time cache
 //   data/projects-github.json (refreshed by
 //   `node scripts/fetch-projects-github.js`). The static markup bakes in
@@ -13,7 +15,8 @@
 //   "updated" label via the translations in js/i18n.js.
 //
 // Loads after js/i18n.js (for `translations` / `currentLanguage`) and
-// js/main.js; it is only included on the /projects/{slug} pages.
+// js/main.js; it is included on the /projects/{slug} pages and on the
+// merged /ecliptica.html hub page.
 (function () {
     'use strict';
 
@@ -38,13 +41,28 @@
             });
     }
 
-    /** The /projects/{slug} page slug, or null when not on such a page. */
+    /**
+     * The /projects/{slug} page slug, or 'ecliptica' on the merged hub page
+     * (/ecliptica.html), or null when not on such a page. The duplicate
+     * /projects/ecliptica/ detail page was merged into the original hub
+     * (EndrII review of PR #87) and the hub renders the same GitHub block,
+     * so it is handled like a project page for the cache.
+     */
     function projectSlug() {
         const segments = (window.location.pathname || '')
             .split('/')
             .filter(Boolean);
-        if (segments.length < 2 || segments[0] !== 'projects') return null;
-        return segments[1];
+        if (segments.length === 2 && segments[0] === 'projects') return segments[1];
+        if (segments.length === 1 && segments[0] === 'ecliptica.html') return 'ecliptica';
+        return null;
+    }
+
+    /** The build-time cache path, relative to the current page: the detail
+     *  pages live in projects/{slug}/, the merged Ecliptica hub at the
+     *  repository root. */
+    function dataUrl() {
+        const path = (window.location.pathname || '').replace(/\/+$/, '');
+        return path.startsWith('/projects/') ? '../../data/projects-github.json' : 'data/projects-github.json';
     }
 
     /**
@@ -99,7 +117,7 @@
             if (lastEntry) renderGithubBlock(lastEntry, lastFetchedAt);
         });
 
-        loadJson('../../data/projects-github.json')
+        loadJson(dataUrl())
             .then((cache) => {
                 lastEntry = cache && cache.projects ? cache.projects[slug] : null;
                 lastFetchedAt = cache && typeof cache.fetchedAt === 'string' ? cache.fetchedAt : null;

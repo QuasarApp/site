@@ -60,9 +60,12 @@
     </nav>
 
     <main id="main-content">
-        <!-- Ecliptica Header -->
+        <!-- Ecliptica Header. "Back to all projects" (EndrII review of
+             PR #87): the merged Ecliptica page links back to the /projects/
+             catalog (issue #76 both-direction navigation). -->
         <section id="ecliptica-header" class="ecliptica-header">
             <div class="container">
+                <a class="project-back" href="/projects/" data-lang="projectsDetail.backToCatalog">Back to all projects</a>
                 <div class="ecliptica-header-content">
                     <div class="ecliptica-logo-container">
                         <img src="assets/images/ecliptica_icon_logo.png.webp" alt="Ecliptica Logo" class="ecliptica-logo">
@@ -257,6 +260,42 @@ Storage: 2 GB available space</td>
             </div>
         </section>
 
+        <!-- Open Source on GitHub: the unique GitHub block of the merged
+             /projects/ecliptica/ detail page (issue #77, EndrII review of
+             PR #87 - the duplicate page was removed, the original hub keeps
+             this block). data/projects-github.json + js/projects-data.js
+             refresh the cached values at runtime; the static markup bakes
+             in the same values as the graceful offline fallback. -->
+        <section id="github" class="ecliptica-github-section">
+            <div class="container">
+                <h2 class="section-title" data-lang="projectsDetail.githubTitle">Open Source on GitHub</h2>
+                <div class="github-card">
+                    <div class="github-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-project-github="stars">1</span>
+                            <span class="stat-label" data-lang="projectsDetail.githubStars">Stars on GitHub</span>
+                        </div>
+                        <div class="stat-item">
+                            <a class="stat-number" data-project-github="release" href="https://github.com/QuasarApp/EclipticaPage" data-lang="projectsDetail.githubNoRelease">No public releases</a>
+                            <span class="stat-label" data-lang="projectsDetail.githubLatestRelease">Latest release</span>
+                        </div>
+                    </div>
+                    <div class="github-links">
+                        <a class="btn btn-primary" href="https://github.com/QuasarApp/EclipticaPage" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>
+                            <span data-lang="projectsDetail.btnGithub">View on GitHub</span>
+                        </a>
+                    </div>
+                    <p class="github-note" data-lang="projectsDetail.ecliptica.githubNote">Ecliptica is a commercial Steam game. The public repository hosts the game’s official web page, not the game code.</p>
+                    <p class="github-note" data-project-github="archived-note" hidden data-lang="projectsDetail.githubArchived">This repository is archived and is now read-only.</p>
+                    <p class="metrics-source">
+                        <span data-lang="projectsDetail.githubCached">GitHub data is cached at build time from the GitHub API - the values shown are from the last successful fetch.</span>
+                        <span class="metrics-updated"><span data-lang="projectsDetail.githubUpdated">Updated</span> <span data-project-github="updated-date">2026-11-21</span></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <!-- Community Section: data-lang is placed on the leaf <span>s so
              updateTranslations() never replaces the inline SVG icons. -->
         <section id="ecliptica-community" class="ecliptica-community-section">
@@ -361,5 +400,9 @@ Storage: 2 GB available space</td>
     <script src="js/i18n.js"></script>
     <script src="js/parallax.js"></script>
     <script src="js/main.js"></script>
+    <!-- The merged Ecliptica page renders the GitHub block of the former
+         /projects/ecliptica/ detail page (EndrII review of PR #87): the
+         same build-time cache renderer, loaded last (issue #77). -->
+    <script src="js/projects-data.js"></script>
 </body>
 </html>

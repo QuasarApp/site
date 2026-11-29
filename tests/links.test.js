@@ -33,9 +33,11 @@ function isPendingRoute(ref) {
     return ref.startsWith('/') && PENDING_ROUTE_PREFIXES.some((p) => ref.startsWith(p));
 }
 
-/** All HTML pages served by the site (every root page + /projects/{slug} + /about + /contacts + /devlog). */
+/** All HTML pages served by the site (every root page + the /projects/ catalog + /projects/{slug} + /about + /contacts + /devlog). */
 function listHtmlPages() {
     const pages = listFiles(ROOT, ['.html']);
+    const catalogPage = path.join(ROOT, 'projects', 'index.html');
+    if (fs.existsSync(catalogPage)) pages.push(catalogPage);
     const projectsDir = path.join(ROOT, 'projects');
     if (fs.existsSync(projectsDir)) {
         for (const slug of fs.readdirSync(projectsDir).sort()) {
@@ -82,7 +84,7 @@ function assertRefExists(ref, fromFile) {
 
 test('all local href/src references in every HTML page resolve to existing files', () => {
     const pages = listHtmlPages();
-    assert.ok(pages.length >= 16, 'expected the two root pages, seven project pages, the about page, the contacts page and the devlog list + post pages');
+    assert.ok(pages.length >= 16, 'expected the two root pages, the /projects/ catalog, six project pages (five detail pages + the qt-secret stub), the about page, the contacts page and the devlog list + post pages');
     for (const htmlFile of pages) {
         const rel = path.relative(ROOT, htmlFile);
         const refs = [...fs.readFileSync(htmlFile, 'utf8').matchAll(/(?:href|src)\s*=\s*["']([^"']+)["']/gi)]

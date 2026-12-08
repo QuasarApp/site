@@ -51,6 +51,14 @@
       "status": "activeDevelopment",
       "icon": "heart",
       "descriptionKey": "projects.heart"
+    },
+    {
+      "slug": "mrspawner",
+      "title": "mr.spawner",
+      "category": "games",
+      "status": "activeDevelopment",
+      "icon": "gamepad",
+      "descriptionKey": "projects.mrspawner"
     }
   ]
 }

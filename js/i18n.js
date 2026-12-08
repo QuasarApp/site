@@ -31,7 +31,8 @@ const translations = {
             hanoi: 'Hanoi Towers Game',
             ecliptica: 'Ecliptica is a first-person open-world colony survival simulator with a fully dynamic economy. Set on a hostile alien planet, you\'ll found corporations, fight for resources, and build a sustainable future.',
             cheat_card: 'CheatCard - cross-platform loyalty and discount card application.',
-            your_time_delivery: 'YourTimeDelivery - delivery and logistics management system.'
+            your_time_delivery: 'YourTimeDelivery - delivery and logistics management system.',
+            mrspawner: 'mr.spawner - lightweight and fast AI agent written on modern C++ and Qt.'
         },
         projectsDetail: {
             backToCatalog: 'Back to all projects',
@@ -401,7 +402,8 @@ const translations = {
             hanoi: 'Игра "Башни Ханоя"',
             ecliptica: 'Ecliptica — симулятор выживания колонии в открытом мире от первого лица с полностью динамической экономикой. На враждебной чужой планете вам предстоит основать корпорации, бороться за ресурсы и построить устойчивое будущее.',
             cheat_card: 'CheatCard - кроссплатформенное приложение лояльности и дисконтных карт.',
-            your_time_delivery: 'YourTimeDelivery - система управления доставкой и логистикой.'
+            your_time_delivery: 'YourTimeDelivery - система управления доставкой и логистикой.',
+            mrspawner: 'mr.spawner - лёгкий и быстрый AI-агент, написанный на современном C++ и Qt.'
         },
         projectsDetail: {
             backToCatalog: 'Назад ко всем проектам',
@@ -771,7 +773,8 @@ const translations = {
             hanoi: 'Hanoi-Türme-Spiel',
             ecliptica: 'Ecliptica ist ein Colony-Survival-Simulator mit Open World aus der First-Person-Perspektive und einer vollständig dynamischen Wirtschaft. Auf einem feindlichen Alien-Planeten gründest du Korporationen, kämpfst um Ressourcen und baust eine nachhaltige Zukunft.',
             cheat_card: 'CheatCard - plattformübergreifende Loyalitäts- und Rabattkarten-Anwendung.',
-            your_time_delivery: 'YourTimeDelivery - System für die Verwaltung von Lieferung und Logistik.'
+            your_time_delivery: 'YourTimeDelivery - System für die Verwaltung von Lieferung und Logistik.',
+            mrspawner: 'mr.spawner - leichtes und schnelles AI-Agent geschrieben in modernem C++ und Qt.'
         },
         projectsDetail: {
             backToCatalog: 'Zurück zu allen Projekten',
@@ -1141,7 +1144,8 @@ const translations = {
             hanoi: 'Juego de Torres de Hanoi',
             ecliptica: 'Ecliptica es un simulador de supervivencia de colonia en mundo abierto en primera persona con una economía totalmente dinámica. En un hostil planeta alienígena, fundarás corporaciones, pelearás por recursos y construirás un futuro sostenible.',
             cheat_card: 'CheatCard - aplicación multiplataforma de lealtad y tarjetas de descuento.',
-            your_time_delivery: 'YourTimeDelivery - sistema de gestión de entregas y logística.'
+            your_time_delivery: 'YourTimeDelivery - sistema de gestión de entregas y logística.',
+            mrspawner: 'mr.spawner - agente de IA ligero y rápido escrito en C++ y Qt modernos.'
         },
         projectsDetail: {
             backToCatalog: 'Volver a todos los proyectos',
@@ -1511,7 +1515,8 @@ const translations = {
             hanoi: 'Igra "Kule iz Hanoya"',
             ecliptica: 'Ecliptica je simulacija preživljavanja kolonije u otvorenom svijetu iz prvog lica sa potpuno dinamičkom ekonomijom. Na neprijateljskoj alien planeti osnivaćete korporacije, boriti se za resurse i graditi održivu budućnost.',
             cheat_card: 'CheatCard - krosplatformna aplikacija za kartice vjernosti i popuste.',
-            your_time_delivery: 'YourTimeDelivery - sistem za upravljanje dostavom i logistikom.'
+            your_time_delivery: 'YourTimeDelivery - sistem za upravljanje dostavom i logistikom.',
+            mrspawner: 'mr.spawner - lak i brz AI agent napisan na modernom C++ i Qt.'
         },
         projectsDetail: {
             backToCatalog: 'Nazad na sve projekte',

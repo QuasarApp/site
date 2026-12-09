@@ -19,7 +19,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 // The Ecliptica flagship hub page is already shipped at /ecliptica.html
 // (issue #79), so its featured card links there directly. The remaining
 // cards link to the /projects/{slug} detail pages shipped by issue #77.
-const FEATURED_SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
+const FEATURED_SLUGS = ['cqtdeployer', 'mrspawner'];
 
 test('featured cards link to the project pages (Ecliptica hub or /projects/{slug})', () => {
     assert.match(

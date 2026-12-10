@@ -31,6 +31,9 @@
         <symbol id="icon-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></g></symbol>
     </svg>
 
+    <!-- Skip link for accessibility (required by template) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">
@@ -73,7 +76,6 @@
                         <div class="os-badges" role="list" aria-label="Supported platforms">
                             <span class="os-badge" role="listitem">Linux</span>
                             <span class="os-badge" role="listitem">Windows</span>
-                            <span class="os-badge" role="listitem">Android</span>
                             <span class="os-badge" role="listitem">macOS</span>
                         </div>
                     </div>
@@ -141,14 +143,14 @@
         <section id="github" class="project-section">
             <div class="container">
                 <h2 class="section-title" data-lang="projectsDetail.githubTitle">Open Source on GitHub</h2>
-                <div class="github-card">
+                <div class="github-card" data-project-github="archived-note">
                     <div class="github-stats">
                         <div class="stat-item">
-                            <span class="stat-number" data-project-github="stars">0</span>
+                            <span class="stat-number" data-project-github="stars">4</span>
                             <span class="stat-label" data-lang="projectsDetail.githubStars">Stars on GitHub</span>
                         </div>
                         <div class="stat-item">
-                            <a class="stat-number" data-project-github="release" href="">-</a>
+                            <span class="stat-number" data-project-github="release" data-lang="projectsDetail.githubNoRelease">No public releases</span>
                             <span class="stat-label" data-lang="projectsDetail.githubLatestRelease">Latest release</span>
                         </div>
                     </div>
@@ -165,7 +167,7 @@
                     <p class="github-note" data-project-github="archived-note" hidden data-lang="projectsDetail.githubArchived">This repository is archived and is now read-only.</p>
                     <p class="metrics-source">
                         <span data-lang="projectsDetail.githubCached">GitHub data is cached at build time from the GitHub API - the values shown are from the last successful fetch.</span>
-                        <span class="metrics-updated"><span data-lang="projectsDetail.githubUpdated">Updated</span> <span data-project-github="updated-date">2026-11-21</span></span>
+                        <span class="metrics-updated"><span data-lang="projectsDetail.githubUpdated">Updated</span> <span data-project-github="updated-date">2026-12-10</span></span>
                     </p>
                 </div>
             </div>

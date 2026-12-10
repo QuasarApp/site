@@ -193,7 +193,7 @@ YourTimeDelivery have detail pages at `projects/{slug}/index.html`:
 `/projects/cqtdeployer`, `/projects/cheatcard`,
 `/projects/yourtimedelivery`, `/projects/qtssecret` (plus a noindex
 `/projects/qt-secret` redirect stub to the canonical slug) and
-`/projects/heart`. Ecliptica has no `/projects/ecliptica/` detail page:
+`/projects/heart` and `/projects/mrspawner`. Ecliptica has no `/projects/ecliptica/` detail page:
 its single page is the `/ecliptica.html` flagship hub (issue #79), which
 since the EndrII review of PR #87 also carries the project-detail
 content (the former duplicate detail page was merged into it). All pages

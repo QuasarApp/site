@@ -26,9 +26,11 @@ const LANGS = ['en', 'ru', 'me', 'de', 'es'];
 
 // The Ecliptica page was merged into the original /ecliptica.html hub
 // (EndrII review of PR #87), so the remaining /projects/{slug} detail pages:
-const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
+const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner'];
 // Open-source projects with a public QuasarApp repository. YourTimeDelivery
 // is a commercial product without a public repository (do not invent one).
+// mrspawner: does not have a public GitHub repository (not included in
+// the cache).
 const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart'];
 
 function pageHtml(slug) {
@@ -202,6 +204,11 @@ test('data/projects-github.json is a valid build-time cache for the repositories
         data.projects ? data.projects.yourtimedelivery : undefined,
         undefined,
         'YourTimeDelivery has no public repository and must not appear in the cache'
+    );
+    assert.equal(
+        data.projects ? data.projects.mrspawner : undefined,
+        undefined,
+        'mrspawner has no public repository and must not appear in the cache'
     );
 });
 

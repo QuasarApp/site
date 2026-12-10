@@ -27,7 +27,9 @@
 //
 // YourTimeDelivery is intentionally NOT in the list: no public repository
 // with that name exists in the QuasarApp org (issue #77 scope - do not
-// invent repository URLs).
+// invent repository URLs). mrspawner: the AI agent spawning library
+// currently does not have a public GitHub repository (not included in
+// the fetcher).
 
 const fs = require('node:fs');
 const path = require('node:path');

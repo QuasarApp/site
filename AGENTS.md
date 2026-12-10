@@ -16,7 +16,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
 ## Architecture
 
 - `index.html` — single page: navbar, hero (with Ecliptica featured
-  banner), featured projects showcase (cards for the 6 key projects -
+  banner), featured projects showcase (cards for the 7 key projects -
   Ecliptica links to the `/ecliptica.html` hub, issue #79, the rest to
   the `/projects/{slug}` pages, issue #77), latest news/devlog feed,
   footer with social links (home sections per issue #78 / TZ 2.1). Per
@@ -47,15 +47,15 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
 - `css/style.css` — the only stylesheet; reuse the CSS design tokens on
   `:root`.
 - `projects/{slug}/index.html` — project detail pages (issue #77) for the
-  5 key projects: `cqtdeployer`, `cheatcard`, `yourtimedelivery`,
+  6 key projects: `cqtdeployer`, `cheatcard`, `yourtimedelivery`,
   `qtssecret` (canonical slug for Qt-Secret, with a noindex `qt-secret`
-  redirect stub) and `heart`. Ecliptica has no detail page — its single
+  redirect stub), `heart` and `mrspawner`. Ecliptica has no detail page — its single
   page is the `/ecliptica.html` hub (merged per the EndrII review of PR
   #87). Shared template: header + logo, category/status badges, OS
   badges, problem, value, features, tech stack tags, media/downloads
   (the media-less pages render the documented `projectsDetail.mediaEmpty`
   state), action buttons, and a GitHub block (stars, latest release,
-  archived note, "updated" date) for the four open-source projects —
+  archived note, "updated" date) for the five open-source projects —
   YourTimeDelivery has no public repository and renders "No Public
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all

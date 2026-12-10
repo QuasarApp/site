@@ -16,7 +16,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
 ## Architecture
 
 - `index.html` — single page: navbar, hero (with Ecliptica featured
-  banner), featured projects showcase (cards for the 7 key projects -
+  banner), featured projects showcase (cards for the 3 featured projects -
   Ecliptica links to the `/ecliptica.html` hub, issue #79, the rest to
   the `/projects/{slug}` pages, issue #77), latest news/devlog feed,
   footer with social links (home sections per issue #78 / TZ 2.1). Per
@@ -55,7 +55,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   badges, problem, value, features, tech stack tags, media/downloads
   (the media-less pages render the documented `projectsDetail.mediaEmpty`
   state), action buttons, and a GitHub block (stars, latest release,
-  archived note, "updated" date) for the five open-source projects —
+  archived note, "updated" date) for the six open-source projects —
   YourTimeDelivery has no public repository and renders "No Public
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
@@ -143,7 +143,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   and exits 0 (graceful offline fallback); without any cache it exits 1.
 - `data/projects-github.json` — build-time cache of the per-project
   GitHub data used by the `/projects/{slug}` pages (issue #77): for each
-  of the five open-source projects — repo URL, stars, latest release tag
+  of the six open-source projects — repo URL, stars, latest release tag
   + URL (or null), archived flag — plus `fetchedAt`. YourTimeDelivery is
   intentionally absent (no public repository; never invent one). Refresh
   with `node scripts/fetch-projects-github.js` (no token needed, Node >=

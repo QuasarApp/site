@@ -188,7 +188,7 @@ entries and the filtering behavior of `js/projects.js`).
 
 ## Project detail pages (issue #77)
 
-Each key project has a page. Four open-source projects plus
+Each key project has a page. Five open-source projects plus
 YourTimeDelivery have detail pages at `projects/{slug}/index.html`:
 `/projects/cqtdeployer`, `/projects/cheatcard`,
 `/projects/yourtimedelivery`, `/projects/qtssecret` (plus a noindex

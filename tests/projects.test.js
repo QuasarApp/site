@@ -29,9 +29,7 @@ const LANGS = ['en', 'ru', 'me', 'de', 'es'];
 const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner'];
 // Open-source projects with a public QuasarApp repository. YourTimeDelivery
 // is a commercial product without a public repository (do not invent one).
-// mrspawner: does not have a public GitHub repository (not included in
-// the cache).
-const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart'];
+const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart', 'mrspawner'];
 
 function pageHtml(slug) {
     const file = path.join(PROJECTS_DIR, slug, 'index.html');
@@ -204,11 +202,6 @@ test('data/projects-github.json is a valid build-time cache for the repositories
         data.projects ? data.projects.yourtimedelivery : undefined,
         undefined,
         'YourTimeDelivery has no public repository and must not appear in the cache'
-    );
-    assert.equal(
-        data.projects ? data.projects.mrspawner : undefined,
-        undefined,
-        'mrspawner has no public repository and must not appear in the cache'
     );
 });
 

@@ -1,7 +1,7 @@
 {
   "org": "QuasarApp",
   "source": "https://github.com/QuasarApp",
-  "fetchedAt": "2026-11-21T22:15:42.134Z",
+  "fetchedAt": "2026-12-10T16:36:17.697Z",
   "projects": {
     "ecliptica": {
       "repo": "QuasarApp/EclipticaPage",
@@ -14,7 +14,7 @@
     "cqtdeployer": {
       "repo": "QuasarApp/CQtDeployer",
       "repoUrl": "https://github.com/QuasarApp/CQtDeployer",
-      "stars": 657,
+      "stars": 659,
       "archived": false,
       "latestRelease": "v1.7.97.f63f2cff",
       "latestReleaseUrl": "https://github.com/QuasarApp/CQtDeployer/releases/tag/v1.7.97.f63f2cff"
@@ -42,6 +42,14 @@
       "archived": false,
       "latestRelease": "1.4.918",
       "latestReleaseUrl": "https://github.com/QuasarApp/Heart/releases/tag/1.4.918"
+    },
+    "mrspawner": {
+      "repo": "QuasarApp/mr.spawner",
+      "repoUrl": "https://github.com/QuasarApp/mr.spawner",
+      "stars": 4,
+      "archived": false,
+      "latestRelease": null,
+      "latestReleaseUrl": null
     }
   }
 }

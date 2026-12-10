@@ -55,7 +55,7 @@
     {
       "slug": "mrspawner",
       "title": "mr.spawner",
-      "category": "games",
+      "category": "libraries",
       "status": "activeDevelopment",
       "icon": "robot",
       "descriptionKey": "projects.mrspawner"

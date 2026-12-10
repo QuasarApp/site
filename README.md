@@ -201,9 +201,11 @@ share one template: header with logo, category and status badges, OS
 badges, problem statement, value proposition, feature list, technology
 stack tags, a media & downloads section (the media-less pages render the
 documented empty state), action buttons (Steam store + wishlist for
-Ecliptica, release downloads, documentation, contact) and — for the four
+Ecliptica, release downloads, documentation, contact) and — for the five
 open-source projects — a GitHub block showing stars, the latest release,
-an archived-repository note and the build-time "updated" date.
+an archived-repository note and the build-time "updated" date. The catalog
+page now lists seven project entries (six open-source projects plus Ecliptica's
+merged hub).
 
 The GitHub block is a progressive enhancement over static markup: the
 values baked into the HTML are the build-time cache

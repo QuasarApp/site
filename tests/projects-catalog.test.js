@@ -423,7 +423,7 @@ test('the Ecliptica catalog card is the featured card of the main page and opens
 test('the remaining catalog cards keep the generic card and link to their detail pages', async () => {
     const ctx = loadCatalog('');
     await ctx.flush();
-    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart']) {
+    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner']) {
         const card = cardBySlug(ctx.grid, slug);
         assert.equal(cardHref(card), `/projects/${slug}/`, `${slug}: the card must link to its /projects/${slug}/ detail page`);
         assert.doesNotMatch(card.className, /ecliptica-card/, `${slug}: must not use the featured Ecliptica style`);

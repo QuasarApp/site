@@ -58,8 +58,7 @@
       "category": "libraries",
       "status": "activeDevelopment",
       "icon": "robot",
-      "descriptionKey": "projects.mrspawner",
-      "featured": true
+      "descriptionKey": "projects.mrspawner"
     }
   ]
 }

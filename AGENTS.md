@@ -55,13 +55,14 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   badges, problem, value, features, tech stack tags, media/downloads
   (the media-less pages render the documented `projectsDetail.mediaEmpty`
   state), action buttons, and a GitHub block (stars, latest release,
-  archived note, "updated" date) for the six open-source projects —
+  archived note, "updated" date) for the **five** open-source projects —
   YourTimeDelivery has no public repository and renders "No Public
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
-  projects" link points at the `/projects/` catalog.
+  projects" link points at the `/projects/` catalog. The catalog now has
+  seven entries (six open-source projects plus Ecliptica's merged hub).
 - `projects/index.html` — the `/projects/` project catalog (issue #76):
-  a directory of the 6 key projects, filterable client-side by the 4
+  a directory of the 7 key projects, filterable client-side by the 4
   categories (Games, Developer Tools, Desktop & Mobile Apps, Libraries).
   `js/projects.js` (load 4th, after `js/i18n.js`, `js/parallax.js` and
   `js/main.js`) renders the cards from the

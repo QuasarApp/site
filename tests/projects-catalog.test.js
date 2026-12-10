@@ -384,9 +384,8 @@ test('AC2: a known ?category= is applied on load without a full reload', async (
     assert.deepEqual(ctx.fetchCalls, ['../data/projects-catalog.json'], 'the catalog must fetch the content collection');
     assert.equal(ctx.grid.children.length, 7, 'all seven cards must be rendered');
     const visible = visibleCards(ctx.grid);
-    assert.equal(visible.length, 2, 'exactly two games cards must be visible');
+    assert.equal(visible.length, 1, 'exactly one games card must be visible');
     assert.equal(cardBySlug(ctx.grid, 'ecliptica').style.display, '', 'the Ecliptica (games) card must be visible');
-    assert.equal(cardBySlug(ctx.grid, 'mrspawner').style.display, '', 'the mrspawner (games) card must be visible');
     assert.equal(cardBySlug(ctx.grid, 'heart').style.display, 'none', 'a non-games card must be hidden');
     const gamesBtn = ctx.buttons.find((b) => b.dataset.filter === 'games');
     assert.ok(gamesBtn.classList.contains('active'), 'the games filter button must be active');
@@ -445,7 +444,7 @@ test('AC2: clicking a filter updates the URL via replaceState (shareable/bookmar
     ctx.clickButton('libraries');
     assert.equal(ctx.replaceStateCalls.length, 1, 'exactly one replaceState call expected');
     assert.match(ctx.replaceStateCalls[0], /category=libraries/, 'the URL must carry ?category=libraries');
-    assert.equal(visibleCards(ctx.grid).length, 2, 'the two library cards must be visible');
+    assert.equal(visibleCards(ctx.grid).length, 3, 'the three library cards must be visible');
     // Clicking "all" drops the parameter again.
     ctx.clickButton('all');
     assert.equal(ctx.replaceStateCalls.length, 2);

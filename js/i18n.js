@@ -1257,8 +1257,8 @@ const translations = {
                 feature3: 'Primitivas de backend compartidas del ecosistema QuasarApp'
             },
             mrspawner: {
-                problem: 'Los agentes de IA necesitan entornos de desarrollo ligeros, rápidos y eficientes que funcionen de manera perfecta a través de plataformas con C++ y Qt modernos.',
-                value: 'mr.spawner proporciona una base sólida para el desarrollo de agentes de IA con alto rendimiento y compatibilidad multiplataforma, aprovechando C++ y Qt modernos para una máxima eficiencia.',
+                problem: 'Los agentes de IA necesitan entornos de desarrollo ligeros, rápidos y eficientes que funcionen de manera fluida entre plataformas con C++ moderno.',
+                value: 'mr.spawner proporciona una base sólida para el desarrollo de agentes de IA con alto rendimiento y compatibilidad multiplataforma, aprovechando el C++ moderno para la máxima eficiencia.',
                 feature1: 'Arquitectura con agent loop, tool bus y context storage',
                 feature2: 'Soporte para plugins, skills y servidores MCP',
                 feature3: 'Implementación en C++ moderno',

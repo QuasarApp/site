@@ -129,7 +129,7 @@ test('the catalog keeps its documented empty state and the truthful content note
     assert.doesNotMatch(note, /Git-based CMS/i, 'the notice must not describe the nonexistent Git-based CMS');
 });
 
-test('data/projects-catalog.json is a valid content collection for the six key projects (AC4)', () => {
+test('data/projects-catalog.json is a valid content collection for the seven key projects (AC4)', () => {
     assert.ok(fs.existsSync(CATALOG_JSON), 'data/projects-catalog.json is missing');
     const data = JSON.parse(fs.readFileSync(CATALOG_JSON, 'utf8'));
     assert.ok(Array.isArray(data.projects), 'the collection must contain a projects array');

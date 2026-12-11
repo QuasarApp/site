@@ -60,7 +60,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
   projects" link points at the `/projects/` catalog. The catalog now has
-  seven entries (six open-source projects plus Ecliptica's merged hub).
+  seven entries (five open-source projects plus Ecliptica's merged hub).
 - `projects/index.html` — the `/projects/` project catalog (issue #76):
   a directory of the 7 key projects, filterable client-side by the 4
   categories (Games, Developer Tools, Desktop & Mobile Apps, Libraries).
@@ -144,7 +144,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   and exits 0 (graceful offline fallback); without any cache it exits 1.
 - `data/projects-github.json` — build-time cache of the per-project
   GitHub data used by the `/projects/{slug}` pages (issue #77): for each
-  of the six open-source projects — repo URL, stars, latest release tag
+  of the five open-source projects — repo URL, stars, latest release tag
   + URL (or null), archived flag — plus `fetchedAt`. YourTimeDelivery is
   intentionally absent (no public repository; never invent one). Refresh
   with `node scripts/fetch-projects-github.js` (no token needed, Node >=

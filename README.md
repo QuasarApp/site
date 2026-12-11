@@ -204,7 +204,7 @@ documented empty state), action buttons (Steam store + wishlist for
 Ecliptica, release downloads, documentation, contact) and — for the five
 open-source projects — a GitHub block showing stars, the latest release,
 an archived-repository note and the build-time "updated" date. The catalog
-page now lists seven project entries (six open-source projects plus Ecliptica's
+page now lists seven project entries (five open-source projects plus Ecliptica's
 merged hub).
 
 The GitHub block is a progressive enhancement over static markup: the

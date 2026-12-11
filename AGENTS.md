@@ -60,7 +60,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
   projects" link points at the `/projects/` catalog. The catalog now has
-  seven entries (five open-source projects: cqtdeployer, cheatcard, yourtimedelivery, qtssecret, heart and mrspawner plus Ecliptica's merged hub).
+  seven entries (six detail pages plus Ecliptica's merged hub); five of them are open-source projects with a GitHub block.
 - `projects/index.html` — the `/projects/` project catalog (issue #76):
   a directory of the 7 key projects, filterable client-side by the 4
   categories (Games, Developer Tools, Desktop & Mobile Apps, Libraries).

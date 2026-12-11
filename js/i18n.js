@@ -120,8 +120,8 @@ const translations = {
                 feature3: 'Shared backend primitives for the QuasarApp ecosystem'
             },
             mrspawner: {
-                problem: 'AI agents need lightweight, fast, and efficient frameworks for development that work seamlessly across platforms with modern C++ and Qt frameworks.',
-                value: 'mr.spawner provides a solid foundation for AI agent development with high performance and cross-platform compatibility, leveraging modern C++ and Qt for maximum efficiency.',
+                problem: 'AI agents need lightweight, fast, and efficient frameworks for development that work seamlessly across platforms with modern C++.',
+                value: 'mr.spawner provides a solid foundation for AI agent development with high performance and cross-platform compatibility, leveraging modern C++ for maximum efficiency.',
                 feature1: 'Architecture with agent loop, tool bus and context storage',
                 feature2: 'Plugin, skill and MCP server support',
                 feature3: 'Implementation in modern C++',
@@ -499,8 +499,8 @@ const translations = {
                 feature3: 'Общие backend-примитивы экосистемы QuasarApp'
             },
             mrspawner: {
-                problem: 'AI-агентам нужны легкие, быстрые и эффективные фреймворки для разработки, которые работают бесшовно на разных платформах с современными C++ и Qt-фреймворками.',
-                value: 'mr.spawner предоставляет надежную основу для разработки AI-агентов с высокой производительностью и кроссплатформенной совместимостью, используя возможности современного C++ и Qt для максимальной эффективности.',
+                problem: 'AI-агентам нужны легкие, быстрые и эффективные фреймворки для разработки, которые работают бесшовно на разных платформах с современным C++.',
+                value: 'mr.spawner предоставляет надежную основу для разработки AI-агентов с высокой производительностью и кроссплатформенной совместимостью, используя возможности современного C++ для максимальной эффективности.',
                 feature1: 'Архитектура с agent loop, tool bus и context storage',
                 feature2: 'Поддержка плагинов, скиллов и MCP серверов',
                 feature3: 'Имплементация на современном C++',
@@ -878,8 +878,8 @@ const translations = {
                 feature3: 'Gemeinsame Backend-Primitiven des QuasarApp-Ökosystems'
             },
             mrspawner: {
-                problem: 'KI-Agenten benötigen leichte, schnelle und effiziente Entwicklungsumgebungen, die nahtlos über Plattformen mit modernem C++ und Qt-Frameworks funktionieren.',
-                value: 'mr.spawner bietet eine solide Grundlage für die KI-Agent-Entwicklung mit hoher Leistung und plattformübergreifender Kompatibilität und nutzt modernes C++ und Qt für maximale Effizienz.',
+                problem: 'KI-Agenten benötigen leichte, schnelle und effiziente Entwicklungsumgebungen, die nahtlos über Plattformen mit modernem C++ funktionieren.',
+                value: 'mr.spawner bietet eine solide Grundlage für die KI-Agent-Entwicklung mit hoher Leistung und plattformübergreifender Kompatibilität und nutzt modernes C++ für maximale Effizienz.',
                 feature1: 'Architektur mit Agent-Loop, Tool-Bus und Context-Storage',
                 feature2: 'Unterstützung für Plugins, Skills und MCP-Server',
                 feature3: 'Implementierung in modernem C++',
@@ -1636,8 +1636,8 @@ const translations = {
                 feature3: 'Zajednički backend primitivi QuasarApp ekosistema'
             },
             mrspawner: {
-                problem: 'AI agentima je potreban lak, brz i efikasan okvir za razvoj koji radi besprekorno na raznim platformama sa modernim C++ i Qt okruženjem.',
-                value: 'mr.spawner nudi čvrstu osnovu za razvoj AI agenata sa visokom performansom i krosplatformskom kompatibilnošću, koristeći modern C++ i Qt za maksimalnu efikasnost.',
+                problem: 'AI agentima je potreban lak, brz i efikasan okvir za razvoj koji radi besprekorno na raznim platformama sa modernim C++.',
+                value: 'mr.spawner nudi čvrstu osnovu za razvoj AI agenata sa visokom performansom i krosplatformskom kompatibilnošću, koristeći modern C++ za maksimalnu efikasnost.',
                 feature1: 'Arhitektura sa agent loop, tool bus i context storage',
                 feature2: 'Podrška za plugin, skill i MCP server',
                 feature3: 'Implementacija na modernom C++',

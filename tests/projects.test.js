@@ -26,10 +26,10 @@ const LANGS = ['en', 'ru', 'me', 'de', 'es'];
 
 // The Ecliptica page was merged into the original /ecliptica.html hub
 // (EndrII review of PR #87), so the remaining /projects/{slug} detail pages:
-const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
+const SLUGS = ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner'];
 // Open-source projects with a public QuasarApp repository. YourTimeDelivery
 // is a commercial product without a public repository (do not invent one).
-const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart'];
+const OPEN_SOURCE_SLUGS = ['cqtdeployer', 'cheatcard', 'qtssecret', 'heart', 'mrspawner'];
 
 function pageHtml(slug) {
     const file = path.join(PROJECTS_DIR, slug, 'index.html');

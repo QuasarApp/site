@@ -188,12 +188,12 @@ entries and the filtering behavior of `js/projects.js`).
 
 ## Project detail pages (issue #77)
 
-Each key project has a page. Four open-source projects plus
+Each key project has a page. Five open-source projects plus
 YourTimeDelivery have detail pages at `projects/{slug}/index.html`:
 `/projects/cqtdeployer`, `/projects/cheatcard`,
 `/projects/yourtimedelivery`, `/projects/qtssecret` (plus a noindex
 `/projects/qt-secret` redirect stub to the canonical slug) and
-`/projects/heart`. Ecliptica has no `/projects/ecliptica/` detail page:
+`/projects/heart` and `/projects/mrspawner`. Ecliptica has no `/projects/ecliptica/` detail page:
 its single page is the `/ecliptica.html` flagship hub (issue #79), which
 since the EndrII review of PR #87 also carries the project-detail
 content (the former duplicate detail page was merged into it). All pages
@@ -201,9 +201,10 @@ share one template: header with logo, category and status badges, OS
 badges, problem statement, value proposition, feature list, technology
 stack tags, a media & downloads section (the media-less pages render the
 documented empty state), action buttons (Steam store + wishlist for
-Ecliptica, release downloads, documentation, contact) and — for the four
+Ecliptica, release downloads, documentation, contact) and — for the five
 open-source projects — a GitHub block showing stars, the latest release,
-an archived-repository note and the build-time "updated" date.
+an archived-repository note and the build-time "updated" date. The catalog
+page now lists seven project entries (the six detail pages above plus Ecliptica's merged hub).
 
 The GitHub block is a progressive enhancement over static markup: the
 values baked into the HTML are the build-time cache

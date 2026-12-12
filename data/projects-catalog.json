@@ -51,6 +51,14 @@
       "status": "activeDevelopment",
       "icon": "heart",
       "descriptionKey": "projects.heart"
+    },
+    {
+      "slug": "mrspawner",
+      "title": "mr.spawner",
+      "category": "libraries",
+      "status": "activeDevelopment",
+      "icon": "robot",
+      "descriptionKey": "projects.mrspawner"
     }
   ]
 }

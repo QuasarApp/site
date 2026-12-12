@@ -48,6 +48,7 @@ const PROJECTS = {
     cheatcard: { repo: 'CheatCard' },
     qtssecret: { repo: 'Qt-Secret' },
     heart: { repo: 'Heart' },
+    mrspawner: { repo: 'mr.spawner' },
 };
 
 async function fetchJson(url) {

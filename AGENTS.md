@@ -16,7 +16,7 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
 ## Architecture
 
 - `index.html` — single page: navbar, hero (with Ecliptica featured
-  banner), featured projects showcase (cards for the 6 key projects -
+  banner), featured projects showcase (cards for the 3 featured projects -
   Ecliptica links to the `/ecliptica.html` hub, issue #79, the rest to
   the `/projects/{slug}` pages, issue #77), latest news/devlog feed,
   footer with social links (home sections per issue #78 / TZ 2.1). Per
@@ -47,21 +47,22 @@ Spanish. Hosted on GitHub Pages: the `main` branch root is served at
 - `css/style.css` — the only stylesheet; reuse the CSS design tokens on
   `:root`.
 - `projects/{slug}/index.html` — project detail pages (issue #77) for the
-  5 key projects: `cqtdeployer`, `cheatcard`, `yourtimedelivery`,
+  6 key projects: `cqtdeployer`, `cheatcard`, `yourtimedelivery`,
   `qtssecret` (canonical slug for Qt-Secret, with a noindex `qt-secret`
-  redirect stub) and `heart`. Ecliptica has no detail page — its single
+  redirect stub), `heart` and `mrspawner`. Ecliptica has no detail page — its single
   page is the `/ecliptica.html` hub (merged per the EndrII review of PR
   #87). Shared template: header + logo, category/status badges, OS
   badges, problem, value, features, tech stack tags, media/downloads
   (the media-less pages render the documented `projectsDetail.mediaEmpty`
   state), action buttons, and a GitHub block (stars, latest release,
-  archived note, "updated" date) for the four open-source projects —
+  archived note, "updated" date) for the **five** open-source projects —
   YourTimeDelivery has no public repository and renders "No Public
   Repository" contact messaging instead. All copy is localized via
   `data-lang` keys under `projectsDetail.{slug}`. The "Back to all
-  projects" link points at the `/projects/` catalog.
+  projects" link points at the `/projects/` catalog. The catalog now has
+  seven entries (six detail pages plus Ecliptica's merged hub); five of them are open-source projects with a GitHub block.
 - `projects/index.html` — the `/projects/` project catalog (issue #76):
-  a directory of the 6 key projects, filterable client-side by the 4
+  a directory of the 7 key projects, filterable client-side by the 4
   categories (Games, Developer Tools, Desktop & Mobile Apps, Libraries).
   `js/projects.js` (load 4th, after `js/i18n.js`, `js/parallax.js` and
   `js/main.js`) renders the cards from the

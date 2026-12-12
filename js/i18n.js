@@ -31,7 +31,8 @@ const translations = {
             hanoi: 'Hanoi Towers Game',
             ecliptica: 'Ecliptica is a first-person open-world colony survival simulator with a fully dynamic economy. Set on a hostile alien planet, you\'ll found corporations, fight for resources, and build a sustainable future.',
             cheat_card: 'CheatCard - cross-platform loyalty and discount card application.',
-            your_time_delivery: 'YourTimeDelivery - delivery and logistics management system.'
+            your_time_delivery: 'YourTimeDelivery - delivery and logistics management system.',
+            mrspawner: 'mr.spawner - lightweight and fast AI agent written on modern C++.'
         },
         projectsDetail: {
             backToCatalog: 'Back to all projects',
@@ -117,6 +118,14 @@ const translations = {
                 feature1: 'Database access layer for C++/Qt applications',
                 feature2: 'Lightweight network request utilities',
                 feature3: 'Shared backend primitives for the QuasarApp ecosystem'
+            },
+            mrspawner: {
+                problem: 'AI agents need lightweight, fast, and efficient frameworks for development that work seamlessly across platforms with modern C++.',
+                value: 'mr.spawner provides a solid foundation for AI agent development with high performance and cross-platform compatibility, leveraging modern C++ for maximum efficiency.',
+                feature1: 'Architecture with agent loop, tool bus and context storage',
+                feature2: 'Plugin, skill and MCP server support',
+                feature3: 'Implementation in modern C++',
+                feature4: 'CLI tool for distribution via CQtDeployer'
             }
         },
         verticals: {
@@ -401,7 +410,8 @@ const translations = {
             hanoi: 'Игра "Башни Ханоя"',
             ecliptica: 'Ecliptica — симулятор выживания колонии в открытом мире от первого лица с полностью динамической экономикой. На враждебной чужой планете вам предстоит основать корпорации, бороться за ресурсы и построить устойчивое будущее.',
             cheat_card: 'CheatCard - кроссплатформенное приложение лояльности и дисконтных карт.',
-            your_time_delivery: 'YourTimeDelivery - система управления доставкой и логистикой.'
+            your_time_delivery: 'YourTimeDelivery - система управления доставкой и логистикой.',
+            mrspawner: 'mr.spawner - лёгкий и быстрый AI-агент, написанный на современном C++.',
         },
         projectsDetail: {
             backToCatalog: 'Назад ко всем проектам',
@@ -487,6 +497,14 @@ const translations = {
                 feature1: 'Слой доступа к базам данных для C++/Qt приложений',
                 feature2: 'Утилиты лёгких сетевых запросов',
                 feature3: 'Общие backend-примитивы экосистемы QuasarApp'
+            },
+            mrspawner: {
+                problem: 'AI-агентам нужны легкие, быстрые и эффективные фреймворки для разработки, которые работают бесшовно на разных платформах с современным C++.',
+                value: 'mr.spawner предоставляет надежную основу для разработки AI-агентов с высокой производительностью и кроссплатформенной совместимостью, используя возможности современного C++ для максимальной эффективности.',
+                feature1: 'Архитектура с agent loop, tool bus и context storage',
+                feature2: 'Поддержка плагинов, скиллов и MCP серверов',
+                feature3: 'Имплементация на современном C++',
+                feature4: 'CLI инструмент для дистрибуции через CQtDeployer'
             }
         },
         verticals: {
@@ -771,7 +789,8 @@ const translations = {
             hanoi: 'Hanoi-Türme-Spiel',
             ecliptica: 'Ecliptica ist ein Colony-Survival-Simulator mit Open World aus der First-Person-Perspektive und einer vollständig dynamischen Wirtschaft. Auf einem feindlichen Alien-Planeten gründest du Korporationen, kämpfst um Ressourcen und baust eine nachhaltige Zukunft.',
             cheat_card: 'CheatCard - plattformübergreifende Loyalitäts- und Rabattkarten-Anwendung.',
-            your_time_delivery: 'YourTimeDelivery - System für die Verwaltung von Lieferung und Logistik.'
+            your_time_delivery: 'YourTimeDelivery - System für die Verwaltung von Lieferung und Logistik.',
+            mrspawner: 'mr.spawner - leichtes und schnelles AI-Agent geschrieben in modernem C++.',
         },
         projectsDetail: {
             backToCatalog: 'Zurück zu allen Projekten',
@@ -857,6 +876,14 @@ const translations = {
                 feature1: 'Datenbankzugriffsschicht für C++/Qt-Anwendungen',
                 feature2: 'Leichte Netzwerk-Request-Utilities',
                 feature3: 'Gemeinsame Backend-Primitiven des QuasarApp-Ökosystems'
+            },
+            mrspawner: {
+                problem: 'KI-Agenten benötigen leichte, schnelle und effiziente Entwicklungsumgebungen, die nahtlos über Plattformen mit modernem C++ funktionieren.',
+                value: 'mr.spawner bietet eine solide Grundlage für die KI-Agent-Entwicklung mit hoher Leistung und plattformübergreifender Kompatibilität und nutzt modernes C++ für maximale Effizienz.',
+                feature1: 'Architektur mit Agent-Loop, Tool-Bus und Context-Storage',
+                feature2: 'Unterstützung für Plugins, Skills und MCP-Server',
+                feature3: 'Implementierung in modernem C++',
+                feature4: 'CLI-Tool für die Distribution über CQtDeployer'
             }
         },
         verticals: {
@@ -1141,7 +1168,8 @@ const translations = {
             hanoi: 'Juego de Torres de Hanoi',
             ecliptica: 'Ecliptica es un simulador de supervivencia de colonia en mundo abierto en primera persona con una economía totalmente dinámica. En un hostil planeta alienígena, fundarás corporaciones, pelearás por recursos y construirás un futuro sostenible.',
             cheat_card: 'CheatCard - aplicación multiplataforma de lealtad y tarjetas de descuento.',
-            your_time_delivery: 'YourTimeDelivery - sistema de gestión de entregas y logística.'
+            your_time_delivery: 'YourTimeDelivery - sistema de gestión de entregas y logística.',
+            mrspawner: 'mr.spawner - agente de IA ligero y rápido escrito en C++.',
         },
         projectsDetail: {
             backToCatalog: 'Volver a todos los proyectos',
@@ -1227,6 +1255,14 @@ const translations = {
                 feature1: 'Capa de acceso a bases de datos para aplicaciones C++/Qt',
                 feature2: 'Utilidades de peticiones ligeras de red',
                 feature3: 'Primitivas de backend compartidas del ecosistema QuasarApp'
+            },
+            mrspawner: {
+                problem: 'Los agentes de IA necesitan entornos de desarrollo ligeros, rápidos y eficientes que funcionen de manera fluida entre plataformas con C++ moderno.',
+                value: 'mr.spawner proporciona una base sólida para el desarrollo de agentes de IA con alto rendimiento y compatibilidad multiplataforma, aprovechando el C++ moderno para la máxima eficiencia.',
+                feature1: 'Arquitectura con agent loop, tool bus y context storage',
+                feature2: 'Soporte para plugins, skills y servidores MCP',
+                feature3: 'Implementación en C++ moderno',
+                feature4: 'Herramienta CLI para distribución vía CQtDeployer'
             }
         },
         verticals: {
@@ -1511,7 +1547,8 @@ const translations = {
             hanoi: 'Igra "Kule iz Hanoya"',
             ecliptica: 'Ecliptica je simulacija preživljavanja kolonije u otvorenom svijetu iz prvog lica sa potpuno dinamičkom ekonomijom. Na neprijateljskoj alien planeti osnivaćete korporacije, boriti se za resurse i graditi održivu budućnost.',
             cheat_card: 'CheatCard - krosplatformna aplikacija za kartice vjernosti i popuste.',
-            your_time_delivery: 'YourTimeDelivery - sistem za upravljanje dostavom i logistikom.'
+            your_time_delivery: 'YourTimeDelivery - sistem za upravljanje dostavom i logistikom.',
+            mrspawner: 'mr.spawner - lak i brz AI agent napisan na modernom C++.',
         },
         projectsDetail: {
             backToCatalog: 'Nazad na sve projekte',
@@ -1597,6 +1634,14 @@ const translations = {
                 feature1: 'Sloj pristupa bazama podataka za C++/Qt aplikacije',
                 feature2: 'Alati za lagane mrežne zahtjeve',
                 feature3: 'Zajednički backend primitivi QuasarApp ekosistema'
+            },
+            mrspawner: {
+                problem: 'AI agentima je potreban lak, brz i efikasan okvir za razvoj koji radi besprekorno na raznim platformama sa modernim C++.',
+                value: 'mr.spawner nudi čvrstu osnovu za razvoj AI agenata sa visokom performansom i krosplatformskom kompatibilnošću, koristeći modern C++ za maksimalnu efikasnost.',
+                feature1: 'Arhitektura sa agent loop, tool bus i context storage',
+                feature2: 'Podrška za plugin, skill i MCP server',
+                feature3: 'Implementacija na modernom C++',
+                feature4: 'CLI alat za distribuciju putem CQtDeployer'
             }
         },
         verticals: {

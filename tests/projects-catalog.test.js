@@ -30,7 +30,7 @@ const CATALOG_JSON = path.join(ROOT, 'data', 'projects-catalog.json');
 const LANGS = ['en', 'ru', 'me', 'de', 'es'];
 const CATEGORIES = ['games', 'developerTools', 'desktopApps', 'libraries'];
 const STATUSES = ['activeDevelopment', 'released', 'beta'];
-const KEY_SLUGS = ['ecliptica', 'cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart'];
+const KEY_SLUGS = ['ecliptica', 'cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner'];
 
 function read(rel) {
     return fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -129,12 +129,12 @@ test('the catalog keeps its documented empty state and the truthful content note
     assert.doesNotMatch(note, /Git-based CMS/i, 'the notice must not describe the nonexistent Git-based CMS');
 });
 
-test('data/projects-catalog.json is a valid content collection for the six key projects (AC4)', () => {
+test('data/projects-catalog.json is a valid content collection for the seven key projects (AC4)', () => {
     assert.ok(fs.existsSync(CATALOG_JSON), 'data/projects-catalog.json is missing');
     const data = JSON.parse(fs.readFileSync(CATALOG_JSON, 'utf8'));
     assert.ok(Array.isArray(data.projects), 'the collection must contain a projects array');
     const slugs = data.projects.map((p) => p.slug);
-    assert.deepEqual(slugs.slice().sort(), KEY_SLUGS.slice().sort(), 'the six key projects must be present exactly once');
+    assert.deepEqual(slugs.slice().sort(), KEY_SLUGS.slice().sort(), 'the seven key projects must be present exactly once');
     for (const project of data.projects) {
         assert.equal(typeof project.title, 'string', `${project.slug}: title is not a string`);
         assert.ok(CATEGORIES.includes(project.category), `${project.slug}: unknown category '${project.category}'`);
@@ -382,7 +382,7 @@ test('AC2: a known ?category= is applied on load without a full reload', async (
     const ctx = loadCatalog('category=games');
     await ctx.flush();
     assert.deepEqual(ctx.fetchCalls, ['../data/projects-catalog.json'], 'the catalog must fetch the content collection');
-    assert.equal(ctx.grid.children.length, 6, 'all six cards must be rendered');
+    assert.equal(ctx.grid.children.length, 7, 'all seven cards must be rendered');
     const visible = visibleCards(ctx.grid);
     assert.equal(visible.length, 1, 'exactly one games card must be visible');
     assert.equal(cardBySlug(ctx.grid, 'ecliptica').style.display, '', 'the Ecliptica (games) card must be visible');
@@ -423,7 +423,7 @@ test('the Ecliptica catalog card is the featured card of the main page and opens
 test('the remaining catalog cards keep the generic card and link to their detail pages', async () => {
     const ctx = loadCatalog('');
     await ctx.flush();
-    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart']) {
+    for (const slug of ['cqtdeployer', 'cheatcard', 'yourtimedelivery', 'qtssecret', 'heart', 'mrspawner']) {
         const card = cardBySlug(ctx.grid, slug);
         assert.equal(cardHref(card), `/projects/${slug}/`, `${slug}: the card must link to its /projects/${slug}/ detail page`);
         assert.doesNotMatch(card.className, /ecliptica-card/, `${slug}: must not use the featured Ecliptica style`);
@@ -433,7 +433,7 @@ test('the remaining catalog cards keep the generic card and link to their detail
 test('AC2: an unknown ?category= falls back to "all"', async () => {
     const ctx = loadCatalog('category=bogus');
     await ctx.flush();
-    assert.equal(visibleCards(ctx.grid).length, 6, 'all cards must be visible for an unknown category');
+    assert.equal(visibleCards(ctx.grid).length, 7, 'all cards must be visible for an unknown category');
     const allBtn = ctx.buttons.find((b) => b.dataset.filter === 'all');
     assert.ok(allBtn.classList.contains('active'), 'the all filter button must be active for an unknown category');
 });
@@ -444,7 +444,7 @@ test('AC2: clicking a filter updates the URL via replaceState (shareable/bookmar
     ctx.clickButton('libraries');
     assert.equal(ctx.replaceStateCalls.length, 1, 'exactly one replaceState call expected');
     assert.match(ctx.replaceStateCalls[0], /category=libraries/, 'the URL must carry ?category=libraries');
-    assert.equal(visibleCards(ctx.grid).length, 2, 'the two library cards must be visible');
+    assert.equal(visibleCards(ctx.grid).length, 3, 'the three library cards must be visible');
     // Clicking "all" drops the parameter again.
     ctx.clickButton('all');
     assert.equal(ctx.replaceStateCalls.length, 2);
